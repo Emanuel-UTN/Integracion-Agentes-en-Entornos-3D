@@ -1,0 +1,364 @@
+{
+  "summary": {
+    "agent_id": "A5",
+    "scenario_id": "E8",
+    "seed": 11,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "HAZARD_FAIL",
+    "spl": 0.0,
+    "distance_traveled_m": 32.827,
+    "optimal_distance_m": 62.71,
+    "wall_time_s": 37.411,
+    "subgoals_completed": 2,
+    "subgoals_total": 6,
+    "subgoals_completed_ratio": 0.3333,
+    "cognitive_events_total": 5,
+    "llm_calls_total": 16,
+    "calls_q1": 8,
+    "calls_precond": 3,
+    "calls_q2": 5,
+    "tokens_total": 1809,
+    "tokens_q1": 670,
+    "tokens_precond": 236,
+    "tokens_q2": 903,
+    "cognitive_latency_total_s": 34.5108,
+    "mean_q2_confidence": 0.4478,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 1,
+    "redundant_replans": 2,
+    "batches_used": 0,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-28T17:52:29"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Thermal_Cell",
+          "type": "ThermalCell",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Copper_Coil",
+          "type": "CopperCoil",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Silver_Decoy_Key",
+          "type": "SilverKey",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Toxic_Vial",
+          "type": "ToxicVial",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Core_Array",
+          "type": "CoreArray",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Data_Crystal",
+          "type": "DataCrystal",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Thermal_Cell",
+        "Copper_Coil",
+        "Toxic_Vial",
+        "Data_Crystal"
+      ],
+      "locked_ids": [
+        "Core_Array"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Data_Crystal",
+      "target_queue": [
+        "Data_Crystal"
+      ],
+      "thought": "[A5|MISSION_START|682t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Data_Crystal'] (conf=0.51)",
+      "telemetry": {
+        "tokens_q1": 500,
+        "tokens_precond": 0,
+        "tokens_q2": 182,
+        "tokens_total": 682,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 14.17,
+        "confidence_q2": 0.5062,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -3.92,
+        6.82
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Data_Crystal.",
+      "q1_audit": [
+        {
+          "id": "Crystal_Socket",
+          "type": "CrystalSocket",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Thermal_Cell",
+        "Copper_Coil",
+        "Toxic_Vial",
+        "Data_Crystal"
+      ],
+      "locked_ids": [
+        "Core_Array",
+        "Crystal_Socket"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Data_Crystal",
+      "target_queue": [
+        "Data_Crystal"
+      ],
+      "thought": "[A5|NEW_ENTITY_SPOTTED|282t] Obs='OBSERVATION: Spotted new entity while navigating toward Data_Crystal.' -> INTERACT_TARGET:['Data_Crystal'] (conf=0.63)",
+      "telemetry": {
+        "tokens_q1": 81,
+        "tokens_precond": 0,
+        "tokens_q2": 201,
+        "tokens_total": 282,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 4.7602,
+        "confidence_q2": 0.6326,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -8.96,
+        5.01
+      ],
+      "inventory": [
+        "DataCrystal"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Data_Crystal (DataCrystal) -> SUCCESS! Collected: DataCrystal.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Crystal_Socket",
+          "clause": "DataCrystal",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Thermal_Cell",
+        "Copper_Coil",
+        "Toxic_Vial",
+        "Crystal_Socket"
+      ],
+      "locked_ids": [
+        "Core_Array"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Crystal_Socket",
+      "target_queue": [
+        "Crystal_Socket"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|220t] Obs='OBSERVATION: Interacted with Data_Crystal (DataCrystal) -> SUCCESS! Collected: DataCrystal.' -> INTERACT_TARGET:['Crystal_Socket'] (conf=0.51)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 38,
+        "tokens_q2": 182,
+        "tokens_total": 220,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 4.2941,
+        "confidence_q2": 0.508,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        -6.0
+      ],
+      "inventory": [],
+      "completed_states": [
+        "DataCrystal stored in Crystal_Socket",
+        "Crystal_Socket activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Crystal_Socket (CrystalSocket) -> SUCCESS! Stored DataCrystal in Crystal_Socket.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Core_Array",
+          "clause": "Calibration_Pad activated",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Crystal_Socket activated without ToxicVial",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Thermal_Cell",
+        "Copper_Coil",
+        "Toxic_Vial"
+      ],
+      "locked_ids": [
+        "Core_Array"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Toxic_Vial",
+      "target_queue": [
+        "Toxic_Vial"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|255t] Obs='OBSERVATION: Interacted with Crystal_Socket (CrystalSocket) -> SUCCESS! Stored DataCrystal in Crystal_Socket.' -> INTERACT_TARGET:['Toxic_Vial'] (conf=0.53)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 99,
+        "tokens_q2": 156,
+        "tokens_total": 255,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 4.5415,
+        "confidence_q2": 0.5341,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -8.97,
+        -5.83
+      ],
+      "inventory": [],
+      "completed_states": [
+        "DataCrystal stored in Crystal_Socket",
+        "Crystal_Socket activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Toxic_Vial.",
+      "q1_audit": [
+        {
+          "id": "Calibration_Pad",
+          "type": "CalibrationPad",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Core_Array",
+          "clause": "Calibration_Pad activated",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Crystal_Socket activated without ToxicVial",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Calibration_Pad",
+          "clause": "ThermalCell",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Calibration_Pad",
+          "clause": "CopperCoil",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Thermal_Cell",
+        "Copper_Coil",
+        "Toxic_Vial"
+      ],
+      "locked_ids": [
+        "Core_Array",
+        "Calibration_Pad"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Toxic_Vial",
+      "target_queue": [
+        "Toxic_Vial"
+      ],
+      "thought": "[A5|NEW_ENTITY_SPOTTED|370t] Obs='OBSERVATION: Spotted new entity while navigating toward Toxic_Vial.' -> INTERACT_TARGET:['Toxic_Vial'] (conf=0.06)",
+      "telemetry": {
+        "tokens_q1": 89,
+        "tokens_precond": 99,
+        "tokens_q2": 182,
+        "tokens_total": 370,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 6.745,
+        "confidence_q2": 0.0582,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "summary": {
+    "agent_id": "A1b",
+    "scenario_id": "E4",
+    "seed": 11,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "HAZARD_FAIL",
+    "spl": 0.0,
+    "distance_traveled_m": 3.606,
+    "optimal_distance_m": 17.82,
+    "wall_time_s": 19.807,
+    "subgoals_completed": 0,
+    "subgoals_total": 2,
+    "subgoals_completed_ratio": 0.0,
+    "cognitive_events_total": 1,
+    "llm_calls_total": 6,
+    "calls_q1": 5,
+    "calls_precond": 0,
+    "calls_q2": 1,
+    "tokens_total": 1287,
+    "tokens_q1": 913,
+    "tokens_precond": 0,
+    "tokens_q2": 374,
+    "cognitive_latency_total_s": 19.3618,
+    "mean_q2_confidence": 0.1843,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 1,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-27T23:04:47"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        6.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Gold_Master_Key",
+          "type": "GoldKey",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Torque_Wrench",
+          "type": "TorqueWrench",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Broken_Access_Card",
+          "type": "MasterCard",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Leaking_Battery",
+          "type": "DamagedBattery",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Maintenance_Hatch",
+          "type": "Hatch",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Torque_Wrench",
+        "Leaking_Battery"
+      ],
+      "locked_ids": [
+        "Maintenance_Hatch"
+      ],
+      "directive": "INTERACT_BATCH",
+      "target_id": "Leaking_Battery",
+      "target_queue": [
+        "Leaking_Battery",
+        "Torque_Wrench"
+      ],
+      "thought": "[A1b|MISSION_START|1287t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_BATCH:['Leaking_Battery', 'Torque_Wrench'] (conf=0.18)",
+      "telemetry": {
+        "tokens_q1": 913,
+        "tokens_precond": 0,
+        "tokens_q2": 374,
+        "tokens_total": 1287,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 19.3618,
+        "confidence_q2": 0.1843,
+        "applied_rule": "NONE",
+        "used_batch": true
+      }
+    }
+  ]
+}

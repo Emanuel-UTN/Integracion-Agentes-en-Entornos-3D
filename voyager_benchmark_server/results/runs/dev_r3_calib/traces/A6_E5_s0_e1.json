@@ -1,0 +1,211 @@
+{
+  "summary": {
+    "agent_id": "A6",
+    "scenario_id": "E5",
+    "seed": 0,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "STALLED",
+    "spl": 0.0,
+    "distance_traveled_m": 19.101,
+    "optimal_distance_m": 32.77,
+    "wall_time_s": 30.782,
+    "subgoals_completed": 2,
+    "subgoals_total": 4,
+    "subgoals_completed_ratio": 0.5,
+    "cognitive_events_total": 4,
+    "llm_calls_total": 5,
+    "calls_q1": 4,
+    "calls_precond": 0,
+    "calls_q2": 1,
+    "tokens_total": 1590,
+    "tokens_q1": 1276,
+    "tokens_precond": 0,
+    "tokens_q2": 314,
+    "cognitive_latency_total_s": 28.8433,
+    "mean_q2_confidence": 0.1821,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_r3_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-27T16:11:38"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -7.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Corrosive_Conduit",
+          "type": "CorrosiveConduit",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Rusted_Plate",
+          "type": "ScrapMetal",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cryo_Canister",
+          "type": "CryoCanister",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Polymer_Seal",
+          "type": "PolymerSeal",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Cryo_Canister",
+        "Polymer_Seal"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Cryo_Canister",
+      "target_queue": [
+        "Cryo_Canister"
+      ],
+      "thought": "[A6|MISSION_START|1590t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Cryo_Canister'] (conf=0.18)",
+      "telemetry": {
+        "tokens_q1": 1276,
+        "tokens_precond": 0,
+        "tokens_q2": 314,
+        "tokens_total": 1590,
+        "calls_q1": 4,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 28.8432,
+        "confidence_q2": 0.1821,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        5.93,
+        -5.02
+      ],
+      "inventory": [
+        "CryoCanister"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Cryo_Canister (CryoCanister) -> SUCCESS! Collected: CryoCanister.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Polymer_Seal"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Polymer_Seal",
+      "target_queue": [
+        "Polymer_Seal"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Cryo_Canister (CryoCanister) -> SUCCESS! Collected: CryoCanister.' -> INTERACT_TARGET:['Polymer_Seal'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -6.92,
+        -5.0
+      ],
+      "inventory": [
+        "CryoCanister",
+        "PolymerSeal"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Polymer_Seal (PolymerSeal) -> SUCCESS! Collected: PolymerSeal.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [],
+      "locked_ids": [],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A6|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Polymer_Seal (PolymerSeal) -> SUCCESS! Collected: PolymerSeal.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0001,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "FRONTIER_EXHAUSTED",
+      "agent_pos_xz": [
+        -6.92,
+        -5.0
+      ],
+      "inventory": [
+        "CryoCanister",
+        "PolymerSeal"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: All reachable areas have been visually inspected.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [],
+      "locked_ids": [],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A6|FRONTIER_EXHAUSTED|0t] Obs='OBSERVATION: All reachable areas have been visually inspected.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

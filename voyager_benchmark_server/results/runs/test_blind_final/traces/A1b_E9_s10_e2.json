@@ -1,0 +1,231 @@
+{
+  "summary": {
+    "agent_id": "A1b",
+    "scenario_id": "E9",
+    "seed": 10,
+    "episode_index": 2,
+    "success": false,
+    "termination_reason": "HAZARD_FAIL",
+    "spl": 0.0,
+    "distance_traveled_m": 27.267,
+    "optimal_distance_m": 64.75,
+    "wall_time_s": 40.284,
+    "subgoals_completed": 3,
+    "subgoals_total": 7,
+    "subgoals_completed_ratio": 0.4286,
+    "cognitive_events_total": 3,
+    "llm_calls_total": 10,
+    "calls_q1": 6,
+    "calls_precond": 2,
+    "calls_q2": 2,
+    "tokens_total": 2070,
+    "tokens_q1": 1060,
+    "tokens_precond": 335,
+    "tokens_q2": 675,
+    "cognitive_latency_total_s": 37.595,
+    "mean_q2_confidence": 0.4651,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 1,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-27T23:15:01"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        9.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Unstable_Core",
+          "type": "UnstableCore",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Broken_Drone",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Lab_Gate",
+          "type": "LabGate",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Lab_Key",
+          "type": "LabKey",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cell_A",
+          "type": "CellA",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Unstable_Core",
+        "Lab_Key",
+        "Cell_A"
+      ],
+      "locked_ids": [
+        "Lab_Gate"
+      ],
+      "directive": "INTERACT_BATCH",
+      "target_id": "Lab_Key",
+      "target_queue": [
+        "Lab_Key",
+        "Cell_A"
+      ],
+      "thought": "[A1b|MISSION_START|1277t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_BATCH:['Lab_Key', 'Cell_A'] (conf=0.23)",
+      "telemetry": {
+        "tokens_q1": 865,
+        "tokens_precond": 0,
+        "tokens_q2": 412,
+        "tokens_total": 1277,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 23.2723,
+        "confidence_q2": 0.2268,
+        "applied_rule": "NONE",
+        "used_batch": true
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        5.0
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Cell_A (CellA) -> SUCCESS! Collected: CellA.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Lab_Gate",
+          "clause": "LabKey",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Unstable_Core",
+        "Lab_Gate"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Lab_Gate",
+      "target_queue": [
+        "Lab_Gate"
+      ],
+      "thought": "[A1b|INTERACTION_SUCCESS|374t] Obs='OBSERVATION: Interacted with Cell_A (CellA) -> SUCCESS! Collected: CellA.' -> INTERACT_TARGET:['Lab_Gate'] (conf=0.70)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 111,
+        "tokens_q2": 263,
+        "tokens_total": 374,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 6.7733,
+        "confidence_q2": 0.7034,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        0.0,
+        2.0
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Lab_Gate (LabGate) -> SUCCESS! Lab_Gate activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Control_Mainframe",
+          "type": "Mainframe",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A activated",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B activated without UnstableCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Unstable_Core"
+      ],
+      "locked_ids": [
+        "Control_Mainframe"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Unstable_Core",
+      "target_queue": [
+        "Unstable_Core"
+      ],
+      "thought": "[A1b|INTERACTION_SUCCESS|419t] Obs='OBSERVATION: Interacted with Lab_Gate (LabGate) -> SUCCESS! Lab_Gate activated/opened.' -> INTERACT_TARGET:['Unstable_Core'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 195,
+        "tokens_precond": 224,
+        "tokens_q2": 0,
+        "tokens_total": 419,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 7.5494,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

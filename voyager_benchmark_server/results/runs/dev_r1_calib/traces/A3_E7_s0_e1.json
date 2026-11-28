@@ -1,0 +1,392 @@
+{
+  "summary": {
+    "agent_id": "A3",
+    "scenario_id": "E7",
+    "seed": 0,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 0.5011,
+    "distance_traveled_m": 97.987,
+    "optimal_distance_m": 49.1,
+    "wall_time_s": 50.141,
+    "subgoals_completed": 4,
+    "subgoals_total": 4,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 7,
+    "llm_calls_total": 11,
+    "calls_q1": 4,
+    "calls_precond": 4,
+    "calls_q2": 3,
+    "tokens_total": 2596,
+    "tokens_q1": 889,
+    "tokens_precond": 860,
+    "tokens_q2": 847,
+    "cognitive_latency_total_s": 41.3636,
+    "mean_q2_confidence": 0.1458,
+    "failed_interactions_count": 3,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_r1_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-26T00:41:35"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        0.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Valve_2",
+          "type": "Valve",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Relay_3",
+          "type": "Relay",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Turbine_4",
+          "type": "Turbine",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Breaker_1",
+          "type": "Breaker",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Turbine_4",
+        "Breaker_1"
+      ],
+      "locked_ids": [
+        "Valve_2",
+        "Relay_3"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Turbine_4",
+      "target_queue": [
+        "Turbine_4"
+      ],
+      "thought": "[A3|MISSION_START|1225t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Turbine_4'] (conf=0.32)",
+      "telemetry": {
+        "tokens_q1": 889,
+        "tokens_precond": 0,
+        "tokens_q2": 336,
+        "tokens_total": 1225,
+        "calls_q1": 4,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 21.3726,
+        "confidence_q2": 0.3202,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        7.95,
+        -4.97
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interaction with Turbine_4 (Turbine) -> FAILED! Prerequisite 'Relay_3' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Breaker_1"
+      ],
+      "locked_ids": [
+        "Turbine_4",
+        "Valve_2",
+        "Relay_3"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Breaker_1",
+      "target_queue": [
+        "Breaker_1"
+      ],
+      "thought": "[A3|INTERACTION_FAILED|0t] Obs='OBSERVATION: Interaction with Turbine_4 (Turbine) -> FAILED! Prerequisite 'Relay_3' not yet activated/stored.' -> INTERACT_TARGET:['Breaker_1'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0002,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -6.94,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [
+        "Breaker_1 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Breaker_1 (Breaker) -> SUCCESS! Breaker_1 activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Valve_2",
+          "clause": "Breaker_1",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Relay_3",
+          "clause": "Valve_2",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Turbine_4",
+        "Valve_2"
+      ],
+      "locked_ids": [
+        "Relay_3"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Turbine_4",
+      "target_queue": [
+        "Turbine_4"
+      ],
+      "thought": "[A3|INTERACTION_SUCCESS|528t] Obs='OBSERVATION: Interacted with Breaker_1 (Breaker) -> SUCCESS! Breaker_1 activated/opened.' -> INTERACT_TARGET:['Turbine_4'] (conf=0.03)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 246,
+        "tokens_q2": 282,
+        "tokens_total": 528,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 8.1759,
+        "confidence_q2": 0.0327,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        6.93,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [
+        "Breaker_1 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Turbine_4 (Turbine) -> FAILED! Prerequisite 'Relay_3' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Valve_2",
+          "clause": "Breaker_1",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Relay_3",
+          "clause": "Valve_2",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Valve_2"
+      ],
+      "locked_ids": [
+        "Turbine_4",
+        "Relay_3"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Valve_2",
+      "target_queue": [
+        "Valve_2"
+      ],
+      "thought": "[A3|INTERACTION_FAILED|246t] Obs='OBSERVATION: Interaction with Turbine_4 (Turbine) -> FAILED! Prerequisite 'Relay_3' not yet activated/stored.' -> INTERACT_TARGET:['Valve_2'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 246,
+        "tokens_q2": 0,
+        "tokens_total": 246,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 3.0708,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.0,
+        4.0
+      ],
+      "inventory": [],
+      "completed_states": [
+        "Breaker_1 activated and stored",
+        "Valve_2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Valve_2 (Valve) -> SUCCESS! Valve_2 activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Relay_3",
+          "clause": "Valve_2",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Turbine_4",
+        "Relay_3"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Turbine_4",
+      "target_queue": [
+        "Turbine_4"
+      ],
+      "thought": "[A3|INTERACTION_SUCCESS|413t] Obs='OBSERVATION: Interacted with Valve_2 (Valve) -> SUCCESS! Valve_2 activated/opened.' -> INTERACT_TARGET:['Turbine_4'] (conf=0.08)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 184,
+        "tokens_q2": 229,
+        "tokens_total": 413,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 6.636,
+        "confidence_q2": 0.0846,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        8.0,
+        -5.0
+      ],
+      "inventory": [],
+      "completed_states": [
+        "Breaker_1 activated and stored",
+        "Valve_2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Turbine_4 (Turbine) -> FAILED! Prerequisite 'Relay_3' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Relay_3",
+          "clause": "Valve_2",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Relay_3"
+      ],
+      "locked_ids": [
+        "Turbine_4"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_3",
+      "target_queue": [
+        "Relay_3"
+      ],
+      "thought": "[A3|INTERACTION_FAILED|184t] Obs='OBSERVATION: Interaction with Turbine_4 (Turbine) -> FAILED! Prerequisite 'Relay_3' not yet activated/stored.' -> INTERACT_TARGET:['Relay_3'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 184,
+        "tokens_q2": 0,
+        "tokens_total": 184,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.1081,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        8.0,
+        5.0
+      ],
+      "inventory": [],
+      "completed_states": [
+        "Breaker_1 activated and stored",
+        "Valve_2 activated and stored",
+        "Relay_3 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Relay_3 (Relay) -> SUCCESS! Relay_3 activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Turbine_4"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Turbine_4",
+      "target_queue": [
+        "Turbine_4"
+      ],
+      "thought": "[A3|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Relay_3 (Relay) -> SUCCESS! Relay_3 activated/opened.' -> INTERACT_TARGET:['Turbine_4'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

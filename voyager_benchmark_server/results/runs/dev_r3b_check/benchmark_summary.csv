@@ -1,0 +1,7 @@
+timestamp,run_id,phase,agent_id,scenario_id,seed,episode_index,success,termination_reason,spl,distance_traveled_m,optimal_distance_m,wall_time_s,subgoals_completed,subgoals_total,subgoals_completed_ratio,cognitive_events_total,llm_calls_total,calls_q1,calls_precond,calls_q2,tokens_total,tokens_q1,tokens_precond,tokens_q2,cognitive_latency_total_s,mean_q2_confidence,failed_interactions_count,q1_misclassifications,redundant_replans,batches_used
+2026-11-27T17:27:05,dev_r3b_check,dev,A3,E2,0,1,True,COMPLETED,0.8158,101.117,82.49,116.531,7,7,1.0,9,23,7,10,6,6329,1606,2850,1873,107.3455,0.291,0,0,2,0
+2026-11-27T17:27:50,dev_r3b_check,dev,A3,E5,0,1,True,COMPLETED,1.0,31.632,32.77,44.672,4,4,1.0,4,10,5,3,2,2249,1209,464,576,41.6429,0.8388,0,0,0,0
+2026-11-27T17:30:10,dev_r3b_check,dev,A3,E10,0,1,True,COMPLETED,0.9399,97.267,91.42,139.205,8,8,1.0,10,26,10,13,3,7285,2374,3958,953,130.3046,0.5677,0,0,1,0
+2026-11-27T17:32:34,dev_r3b_check,dev,A6,E2,0,1,True,COMPLETED,0.9219,89.476,82.49,143.658,7,7,1.0,9,25,7,10,8,7343,1606,2929,2808,135.5359,0.1326,0,0,0,0
+2026-11-27T17:33:21,dev_r3b_check,dev,A6,E5,0,1,True,COMPLETED,1.0,31.757,32.77,46.656,4,4,1.0,4,10,5,3,2,2311,1209,464,638,43.6204,0.5732,0,0,0,0
+2026-11-27T17:35:56,dev_r3b_check,dev,A6,E10,0,1,True,COMPLETED,1.0,89.203,91.42,155.403,8,8,1.0,10,27,10,13,4,7992,2374,3958,1660,147.2465,0.2857,0,0,2,0

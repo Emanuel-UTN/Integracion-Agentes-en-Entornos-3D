@@ -1,0 +1,82 @@
+{
+  "agent_id": "A6",
+  "principles": [
+    {
+      "id": "p_1",
+      "signature": "Q2_CAUSAL_ORDER_FIRST",
+      "escalation_level": 1,
+      "category": "STRATEGY_Q2",
+      "context_tag": "HAS_LOCKED_GOALS",
+      "priority_tier": 1,
+      "rule_text": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+      "weight": 1.1,
+      "active": true,
+      "reinforcements": 3,
+      "regressions": 1,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T15:00:41"
+    },
+    {
+      "id": "p_2",
+      "signature": "Q2_SPATIAL_EFFICIENCY",
+      "escalation_level": 0,
+      "category": "STRATEGY_Q2",
+      "context_tag": "MULTI_TARGET",
+      "priority_tier": 2,
+      "rule_text": "Among ready targets of equal causal priority, choose the closest option or nearby batch to minimize travel distance.",
+      "weight": 0.45,
+      "active": false,
+      "reinforcements": 1,
+      "regressions": 1,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T14:58:36"
+    }
+  ],
+  "episode_history": [
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.5566,
+      "failed_interactions": 2,
+      "timestamp": "2026-11-27T14:58:36"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.5568,
+      "failed_interactions": 2,
+      "timestamp": "2026-11-27T15:00:41"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.4855,
+      "failed_interactions": 3,
+      "timestamp": "2026-11-27T15:02:53"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.5574,
+      "failed_interactions": 2,
+      "timestamp": "2026-11-27T15:04:50"
+    },
+    {
+      "scenario_id": "E10",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.5378,
+      "failed_interactions": 7,
+      "timestamp": "2026-11-27T15:07:31"
+    }
+  ]
+}

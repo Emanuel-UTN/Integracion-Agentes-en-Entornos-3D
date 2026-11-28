@@ -1,0 +1,331 @@
+{
+  "summary": {
+    "agent_id": "A5",
+    "scenario_id": "E10",
+    "seed": 0,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "HAZARD_FAIL",
+    "spl": 0.0,
+    "distance_traveled_m": 39.971,
+    "optimal_distance_m": 91.42,
+    "wall_time_s": 38.46,
+    "subgoals_completed": 3,
+    "subgoals_total": 8,
+    "subgoals_completed_ratio": 0.375,
+    "cognitive_events_total": 5,
+    "llm_calls_total": 15,
+    "calls_q1": 7,
+    "calls_precond": 3,
+    "calls_q2": 5,
+    "tokens_total": 1326,
+    "tokens_q1": 490,
+    "tokens_precond": 165,
+    "tokens_q2": 671,
+    "cognitive_latency_total_s": 34.4819,
+    "mean_q2_confidence": 0.4426,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 1,
+    "redundant_replans": 1,
+    "batches_used": 0,
+    "run_id": "dev_r1_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-26T01:16:54"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -10.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Live_Capacitor",
+          "type": "LiveCapacitor",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Rusted_Gear",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Security_Gate",
+          "type": "SecurityGate",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Gate_Pass",
+          "type": "GatePass",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Fuse_X",
+          "type": "FuseX",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Relay_Y",
+          "type": "RelayY",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Live_Capacitor",
+        "Gate_Pass",
+        "Fuse_X",
+        "Relay_Y"
+      ],
+      "locked_ids": [
+        "Security_Gate"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Gate_Pass",
+      "target_queue": [
+        "Gate_Pass"
+      ],
+      "thought": "[A5|MISSION_START|576t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Gate_Pass'] (conf=0.70)",
+      "telemetry": {
+        "tokens_q1": 408,
+        "tokens_precond": 0,
+        "tokens_q2": 168,
+        "tokens_total": 576,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 15.7048,
+        "confidence_q2": 0.6964,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.94,
+        -9.01
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Gate_Pass (GatePass) -> SUCCESS! Collected: GatePass.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Security_Gate",
+          "clause": "GatePass",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Live_Capacitor",
+        "Fuse_X",
+        "Relay_Y"
+      ],
+      "locked_ids": [
+        "Security_Gate"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_Y",
+      "target_queue": [
+        "Relay_Y"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|178t] Obs='OBSERVATION: Interacted with Gate_Pass (GatePass) -> SUCCESS! Collected: GatePass.' -> INTERACT_TARGET:['Relay_Y'] (conf=0.31)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 37,
+        "tokens_q2": 141,
+        "tokens_total": 178,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 4.7708,
+        "confidence_q2": 0.3139,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.0,
+        -5.0
+      ],
+      "inventory": [
+        "GatePass",
+        "RelayY"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Relay_Y (RelayY) -> SUCCESS! Collected: RelayY.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Security_Gate",
+          "clause": "GatePass",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Live_Capacitor",
+        "Fuse_X",
+        "Security_Gate"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Security_Gate",
+      "target_queue": [
+        "Security_Gate"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|169t] Obs='OBSERVATION: Interacted with Relay_Y (RelayY) -> SUCCESS! Collected: RelayY.' -> INTERACT_TARGET:['Security_Gate'] (conf=0.69)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 43,
+        "tokens_q2": 126,
+        "tokens_total": 169,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 4.7638,
+        "confidence_q2": 0.6945,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -0.02,
+        -3.0
+      ],
+      "inventory": [
+        "GatePass",
+        "RelayY"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Security_Gate (SecurityGate) -> SUCCESS! Security_Gate activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Live_Capacitor",
+        "Fuse_X"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Live_Capacitor",
+      "target_queue": [
+        "Live_Capacitor"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|102t] Obs='OBSERVATION: Interacted with Security_Gate (SecurityGate) -> SUCCESS! Security_Gate activated/opened.' -> INTERACT_TARGET:['Live_Capacitor'] (conf=0.04)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 102,
+        "tokens_total": 102,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 1.3804,
+        "confidence_q2": 0.0438,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        0.7,
+        -3.71
+      ],
+      "inventory": [
+        "GatePass",
+        "RelayY"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Live_Capacitor.",
+      "q1_audit": [
+        {
+          "id": "Master_Reactor",
+          "type": "MasterReactor",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Power_Node activated",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Thermal_Vat activated without LiveCapacitor",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Live_Capacitor",
+        "Fuse_X"
+      ],
+      "locked_ids": [
+        "Master_Reactor"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Live_Capacitor",
+      "target_queue": [
+        "Live_Capacitor"
+      ],
+      "thought": "[A5|NEW_ENTITY_SPOTTED|301t] Obs='OBSERVATION: Spotted new entity while navigating toward Live_Capacitor.' -> INTERACT_TARGET:['Live_Capacitor'] (conf=0.46)",
+      "telemetry": {
+        "tokens_q1": 82,
+        "tokens_precond": 85,
+        "tokens_q2": 134,
+        "tokens_total": 301,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 7.8621,
+        "confidence_q2": 0.4646,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

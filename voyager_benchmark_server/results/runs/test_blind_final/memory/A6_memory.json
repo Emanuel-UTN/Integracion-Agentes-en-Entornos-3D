@@ -1,0 +1,73 @@
+{
+  "agent_id": "A6",
+  "principles": [
+    {
+      "id": "p_1",
+      "signature": "Q1_FALSE_SCRAP_PROTECTION",
+      "escalation_level": 1,
+      "category": "PERCEPTION_Q1",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "CRITICAL: Treat every interactive object, vessel, core, and portable part as useful unless explicitly described as broken debris.",
+      "weight": 1.6,
+      "active": true,
+      "reinforcements": 2,
+      "regressions": 0,
+      "learned_from": "V4",
+      "updated_at": "2026-11-28T19:35:40"
+    },
+    {
+      "id": "p_2",
+      "signature": "Q2_PREMATURE_EXPLORE",
+      "escalation_level": 0,
+      "category": "STRATEGY_Q2",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+      "weight": 0.6,
+      "active": false,
+      "reinforcements": 1,
+      "regressions": 1,
+      "learned_from": "V4",
+      "updated_at": "2026-11-28T19:34:59"
+    }
+  ],
+  "episode_history": [
+    {
+      "scenario_id": "V4",
+      "seed": 12,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-28T19:34:59"
+    },
+    {
+      "scenario_id": "V4",
+      "seed": 12,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-28T19:35:40"
+    },
+    {
+      "scenario_id": "V4",
+      "seed": 12,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-28T19:36:17"
+    },
+    {
+      "scenario_id": "V4",
+      "seed": 12,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-28T19:36:53"
+    }
+  ]
+}

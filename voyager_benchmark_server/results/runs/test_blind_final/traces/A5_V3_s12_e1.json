@@ -1,0 +1,524 @@
+{
+  "summary": {
+    "agent_id": "A5",
+    "scenario_id": "V3",
+    "seed": 12,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 0.9913,
+    "distance_traveled_m": 68.292,
+    "optimal_distance_m": 67.7,
+    "wall_time_s": 41.928,
+    "subgoals_completed": 6,
+    "subgoals_total": 6,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 7,
+    "llm_calls_total": 17,
+    "calls_q1": 8,
+    "calls_precond": 6,
+    "calls_q2": 3,
+    "tokens_total": 1783,
+    "tokens_q1": 649,
+    "tokens_precond": 657,
+    "tokens_q2": 477,
+    "cognitive_latency_total_s": 35.6873,
+    "mean_q2_confidence": 0.3262,
+    "failed_interactions_count": 1,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-28T18:14:15"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Tool_Cabinet",
+          "type": "ToolCabinet",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Cryo_Locker",
+          "type": "CryoLocker",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Fake_Beacon_Chip",
+          "type": "BeaconScrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Old_Wrench",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Fabricator",
+          "type": "Fabricator",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Signal_Beacon",
+          "type": "SignalBeacon",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Aux_Generator",
+          "type": "AuxGenerator",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Hex_Tool",
+          "type": "HexTool",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Tool_Cabinet",
+        "Aux_Generator",
+        "Hex_Tool"
+      ],
+      "locked_ids": [
+        "Cryo_Locker",
+        "Fabricator",
+        "Signal_Beacon"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Aux_Generator",
+      "target_queue": [
+        "Aux_Generator"
+      ],
+      "thought": "[A5|MISSION_START|829t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Aux_Generator'] (conf=0.35)",
+      "telemetry": {
+        "tokens_q1": 649,
+        "tokens_precond": 0,
+        "tokens_q2": 180,
+        "tokens_total": 829,
+        "calls_q1": 8,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 17.4775,
+        "confidence_q2": 0.3481,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.0,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [
+        "Aux_Generator activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Aux_Generator (AuxGenerator) -> SUCCESS! Aux_Generator activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Cryo_Locker",
+          "clause": "Aux_Generator activated",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Fabricator",
+          "clause": "MagnetCoil",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Fabricator",
+          "clause": "SensorChip",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Signal_Beacon",
+          "clause": "BeaconKey",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Tool_Cabinet",
+        "Hex_Tool",
+        "Cryo_Locker"
+      ],
+      "locked_ids": [
+        "Fabricator",
+        "Signal_Beacon"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Cryo_Locker",
+      "target_queue": [
+        "Cryo_Locker"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|305t] Obs='OBSERVATION: Interacted with Aux_Generator (AuxGenerator) -> SUCCESS! Aux_Generator activated/opened.' -> INTERACT_TARGET:['Cryo_Locker'] (conf=0.31)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 143,
+        "tokens_q2": 162,
+        "tokens_total": 305,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 1,
+        "latency_s": 6.3197,
+        "confidence_q2": 0.3122,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        10.0,
+        4.0
+      ],
+      "inventory": [
+        "SensorChip"
+      ],
+      "completed_states": [
+        "Aux_Generator activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Cryo_Locker (CryoLocker) -> SUCCESS! Collected: SensorChip.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Fabricator",
+          "clause": "MagnetCoil",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Fabricator",
+          "clause": "SensorChip",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Signal_Beacon",
+          "clause": "BeaconKey",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Tool_Cabinet",
+        "Hex_Tool"
+      ],
+      "locked_ids": [
+        "Fabricator",
+        "Signal_Beacon"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Tool_Cabinet",
+      "target_queue": [
+        "Tool_Cabinet"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|250t] Obs='OBSERVATION: Interacted with Cryo_Locker (CryoLocker) -> SUCCESS! Collected: SensorChip.' -> INTERACT_TARGET:['Tool_Cabinet'] (conf=0.32)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 115,
+        "tokens_q2": 135,
+        "tokens_total": 250,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 4.7669,
+        "confidence_q2": 0.3183,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        -8.94,
+        4.0
+      ],
+      "inventory": [
+        "SensorChip"
+      ],
+      "completed_states": [
+        "Aux_Generator activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Tool_Cabinet (ToolCabinet) -> FAILED! Missing required item 'HexTool'.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Fabricator",
+          "clause": "MagnetCoil",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Fabricator",
+          "clause": "SensorChip",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Signal_Beacon",
+          "clause": "BeaconKey",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Hex_Tool"
+      ],
+      "locked_ids": [
+        "Tool_Cabinet",
+        "Fabricator",
+        "Signal_Beacon"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Hex_Tool",
+      "target_queue": [
+        "Hex_Tool"
+      ],
+      "thought": "[A5|INTERACTION_FAILED|0t] Obs='OBSERVATION: Interaction with Tool_Cabinet (ToolCabinet) -> FAILED! Missing required item 'HexTool'.' -> INTERACT_TARGET:['Hex_Tool'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0001,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.99,
+        -3.93
+      ],
+      "inventory": [
+        "SensorChip",
+        "HexTool"
+      ],
+      "completed_states": [
+        "Aux_Generator activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Hex_Tool (HexTool) -> SUCCESS! Collected: HexTool.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Fabricator",
+          "clause": "MagnetCoil",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Fabricator",
+          "clause": "SensorChip",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Signal_Beacon",
+          "clause": "BeaconKey",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Tool_Cabinet"
+      ],
+      "locked_ids": [
+        "Fabricator",
+        "Signal_Beacon"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Tool_Cabinet",
+      "target_queue": [
+        "Tool_Cabinet"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|130t] Obs='OBSERVATION: Interacted with Hex_Tool (HexTool) -> SUCCESS! Collected: HexTool.' -> INTERACT_TARGET:['Tool_Cabinet'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 130,
+        "tokens_q2": 0,
+        "tokens_total": 130,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.4339,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        3.94
+      ],
+      "inventory": [
+        "SensorChip",
+        "MagnetCoil"
+      ],
+      "completed_states": [
+        "Aux_Generator activated and stored",
+        "HexTool stored in Tool_Cabinet"
+      ],
+      "observation": "OBSERVATION: Interacted with Tool_Cabinet (ToolCabinet) -> SUCCESS! Collected: MagnetCoil.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Fabricator",
+          "clause": "MagnetCoil",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Fabricator",
+          "clause": "SensorChip",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Signal_Beacon",
+          "clause": "BeaconKey",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Fabricator"
+      ],
+      "locked_ids": [
+        "Signal_Beacon"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Fabricator",
+      "target_queue": [
+        "Fabricator"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|167t] Obs='OBSERVATION: Interacted with Tool_Cabinet (ToolCabinet) -> SUCCESS! Collected: MagnetCoil.' -> INTERACT_TARGET:['Fabricator'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 167,
+        "tokens_q2": 0,
+        "tokens_total": 167,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.7496,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -5.04,
+        5.98
+      ],
+      "inventory": [
+        "BeaconKey"
+      ],
+      "completed_states": [
+        "Aux_Generator activated and stored",
+        "HexTool stored in Tool_Cabinet",
+        "SensorChip stored in Fabricator",
+        "MagnetCoil stored in Fabricator"
+      ],
+      "observation": "OBSERVATION: Interacted with Fabricator (Fabricator) -> SUCCESS! Collected: BeaconKey.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Signal_Beacon",
+          "clause": "BeaconKey",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Signal_Beacon"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Signal_Beacon",
+      "target_queue": [
+        "Signal_Beacon"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|102t] Obs='OBSERVATION: Interacted with Fabricator (Fabricator) -> SUCCESS! Collected: BeaconKey.' -> INTERACT_TARGET:['Signal_Beacon'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 102,
+        "tokens_q2": 0,
+        "tokens_total": 102,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 1.9396,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

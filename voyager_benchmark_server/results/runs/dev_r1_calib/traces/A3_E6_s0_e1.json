@@ -1,0 +1,155 @@
+{
+  "summary": {
+    "agent_id": "A3",
+    "scenario_id": "E6",
+    "seed": 0,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "STALLED",
+    "spl": 0.0,
+    "distance_traveled_m": 5.95,
+    "optimal_distance_m": 57.31,
+    "wall_time_s": 9.226,
+    "subgoals_completed": 1,
+    "subgoals_total": 6,
+    "subgoals_completed_ratio": 0.1667,
+    "cognitive_events_total": 3,
+    "llm_calls_total": 2,
+    "calls_q1": 2,
+    "calls_precond": 0,
+    "calls_q2": 0,
+    "tokens_total": 434,
+    "tokens_q1": 434,
+    "tokens_precond": 0,
+    "tokens_q2": 0,
+    "cognitive_latency_total_s": 8.4584,
+    "mean_q2_confidence": 1.0,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_r1_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-26T00:40:44"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        -9.0,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Pass_Alpha",
+          "type": "AlphaKeycard",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Old_Crate",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Pass_Alpha"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Pass_Alpha",
+      "target_queue": [
+        "Pass_Alpha"
+      ],
+      "thought": "[A3|MISSION_START|434t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Pass_Alpha'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 434,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 434,
+        "calls_q1": 2,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 8.4584,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -3.05,
+        -8.0
+      ],
+      "inventory": [
+        "AlphaKeycard"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Pass_Alpha (AlphaKeycard) -> SUCCESS! Collected: AlphaKeycard.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [],
+      "locked_ids": [],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A3|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Pass_Alpha (AlphaKeycard) -> SUCCESS! Collected: AlphaKeycard.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "FRONTIER_EXHAUSTED",
+      "agent_pos_xz": [
+        -3.05,
+        -8.0
+      ],
+      "inventory": [
+        "AlphaKeycard"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: All reachable areas have been visually inspected.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [],
+      "locked_ids": [],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A3|FRONTIER_EXHAUSTED|0t] Obs='OBSERVATION: All reachable areas have been visually inspected.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

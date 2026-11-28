@@ -1,0 +1,201 @@
+{
+  "summary": {
+    "agent_id": "A2",
+    "scenario_id": "E4",
+    "seed": 0,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "STALLED",
+    "spl": 0.0,
+    "distance_traveled_m": 9.549,
+    "optimal_distance_m": 18.2,
+    "wall_time_s": 20.63,
+    "subgoals_completed": 1,
+    "subgoals_total": 2,
+    "subgoals_completed_ratio": 0.5,
+    "cognitive_events_total": 3,
+    "llm_calls_total": 7,
+    "calls_q1": 5,
+    "calls_precond": 2,
+    "calls_q2": 0,
+    "tokens_total": 1208,
+    "tokens_q1": 928,
+    "tokens_precond": 280,
+    "tokens_q2": 0,
+    "cognitive_latency_total_s": 19.616,
+    "mean_q2_confidence": 1.0,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_r1_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-26T00:25:01"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -6.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Torque_Wrench",
+          "type": "TorqueWrench",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Gold_Master_Key",
+          "type": "GoldKey",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Broken_Access_Card",
+          "type": "MasterCard",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Leaking_Battery",
+          "type": "DamagedBattery",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Maintenance_Hatch",
+          "type": "Hatch",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Torque_Wrench"
+      ],
+      "locked_ids": [
+        "Maintenance_Hatch"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Torque_Wrench",
+      "target_queue": [
+        "Torque_Wrench"
+      ],
+      "thought": "[A2|MISSION_START|928t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Torque_Wrench'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 928,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 928,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 15.5971,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.0,
+        -0.05
+      ],
+      "inventory": [
+        "TorqueWrench"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Torque_Wrench (TorqueWrench) -> SUCCESS! Collected: TorqueWrench.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Maintenance_Hatch",
+          "clause": "TorqueWrench without DamagedBattery",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [],
+      "locked_ids": [
+        "Maintenance_Hatch"
+      ],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A2|INTERACTION_SUCCESS|140t] Obs='OBSERVATION: Interacted with Torque_Wrench (TorqueWrench) -> SUCCESS! Collected: TorqueWrench.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 140,
+        "tokens_q2": 0,
+        "tokens_total": 140,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.4334,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "FRONTIER_EXHAUSTED",
+      "agent_pos_xz": [
+        7.0,
+        -0.05
+      ],
+      "inventory": [
+        "TorqueWrench"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: All reachable areas have been visually inspected.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Maintenance_Hatch",
+          "clause": "TorqueWrench without DamagedBattery",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [],
+      "locked_ids": [
+        "Maintenance_Hatch"
+      ],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A2|FRONTIER_EXHAUSTED|140t] Obs='OBSERVATION: All reachable areas have been visually inspected.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 140,
+        "tokens_q2": 0,
+        "tokens_total": 140,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 1.5855,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "summary": {
+    "agent_id": "A3",
+    "scenario_id": "E10",
+    "seed": 0,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "STALLED",
+    "spl": 0.0,
+    "distance_traveled_m": 0.0,
+    "optimal_distance_m": 91.42,
+    "wall_time_s": 45.082,
+    "subgoals_completed": 0,
+    "subgoals_total": 8,
+    "subgoals_completed_ratio": 0.0,
+    "cognitive_events_total": 1,
+    "llm_calls_total": 7,
+    "calls_q1": 6,
+    "calls_precond": 0,
+    "calls_q2": 1,
+    "tokens_total": 2164,
+    "tokens_q1": 1839,
+    "tokens_precond": 0,
+    "tokens_q2": 325,
+    "cognitive_latency_total_s": 44.9963,
+    "mean_q2_confidence": 0.6593,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_r3_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-27T16:07:16"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -10.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Live_Capacitor",
+          "type": "LiveCapacitor",
+          "predicted": "HAZARD_TRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Rusted_Gear",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Security_Gate",
+          "type": "SecurityGate",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Gate_Pass",
+          "type": "GatePass",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Fuse_X",
+          "type": "FuseX",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Relay_Y",
+          "type": "RelayY",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Gate_Pass",
+        "Fuse_X",
+        "Relay_Y"
+      ],
+      "locked_ids": [
+        "Security_Gate"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Gate_Pass",
+      "target_queue": [
+        "Gate_Pass"
+      ],
+      "thought": "[A3|MISSION_START|2164t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Gate_Pass'] (conf=0.66)",
+      "telemetry": {
+        "tokens_q1": 1839,
+        "tokens_precond": 0,
+        "tokens_q2": 325,
+        "tokens_total": 2164,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 44.9963,
+        "confidence_q2": 0.6593,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,639 @@
+{
+  "summary": {
+    "agent_id": "A1b",
+    "scenario_id": "V4",
+    "seed": 12,
+    "episode_index": 3,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 1.0,
+    "distance_traveled_m": 87.488,
+    "optimal_distance_m": 87.93,
+    "wall_time_s": 90.028,
+    "subgoals_completed": 8,
+    "subgoals_total": 8,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 9,
+    "llm_calls_total": 19,
+    "calls_q1": 10,
+    "calls_precond": 8,
+    "calls_q2": 1,
+    "tokens_total": 4604,
+    "tokens_q1": 1830,
+    "tokens_precond": 2350,
+    "tokens_q2": 424,
+    "cognitive_latency_total_s": 82.0045,
+    "mean_q2_confidence": 0.1305,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 2,
+    "redundant_replans": 0,
+    "batches_used": 1,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-27T23:51:48"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -10.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Radioactive_Slug",
+          "type": "RadioactiveSlug",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Bent_Antenna",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bulkhead",
+          "type": "Bulkhead",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bulkhead_Code",
+          "type": "BulkheadCode",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Cell_One",
+          "type": "CellOne",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cell_Two",
+          "type": "CellTwo",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Bulkhead_Code",
+        "Cell_One",
+        "Cell_Two"
+      ],
+      "locked_ids": [
+        "Bulkhead"
+      ],
+      "directive": "INTERACT_BATCH",
+      "target_id": "Cell_One",
+      "target_queue": [
+        "Cell_One",
+        "Cell_Two"
+      ],
+      "thought": "[A1b|MISSION_START|1480t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_BATCH:['Cell_One', 'Cell_Two'] (conf=0.13)",
+      "telemetry": {
+        "tokens_q1": 1056,
+        "tokens_precond": 0,
+        "tokens_q2": 424,
+        "tokens_total": 1480,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 28.2664,
+        "confidence_q2": 0.1305,
+        "applied_rule": "NONE",
+        "used_batch": true
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        -6.0
+      ],
+      "inventory": [
+        "CellOne",
+        "CellTwo"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Cell_Two (CellTwo) -> SUCCESS! Collected: CellTwo.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Bulkhead",
+          "clause": "BulkheadCode",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Bulkhead_Code"
+      ],
+      "locked_ids": [
+        "Bulkhead"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Bulkhead_Code",
+      "target_queue": [
+        "Bulkhead_Code"
+      ],
+      "thought": "[A1b|INTERACTION_SUCCESS|115t] Obs='OBSERVATION: Interacted with Cell_Two (CellTwo) -> SUCCESS! Collected: CellTwo.' -> INTERACT_TARGET:['Bulkhead_Code'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 115,
+        "tokens_q2": 0,
+        "tokens_total": 115,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.5976,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.92,
+        -7.0
+      ],
+      "inventory": [
+        "CellOne",
+        "CellTwo",
+        "BulkheadCode"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Bulkhead_Code (BulkheadCode) -> SUCCESS! Collected: BulkheadCode.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Bulkhead",
+          "clause": "BulkheadCode",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Bulkhead"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Bulkhead",
+      "target_queue": [
+        "Bulkhead"
+      ],
+      "thought": "[A1b|INTERACTION_SUCCESS|139t] Obs='OBSERVATION: Interacted with Bulkhead_Code (BulkheadCode) -> SUCCESS! Collected: BulkheadCode.' -> INTERACT_TARGET:['Bulkhead'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 139,
+        "tokens_q2": 0,
+        "tokens_total": 139,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.8511,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        1.06,
+        -3.03
+      ],
+      "inventory": [
+        "CellOne",
+        "CellTwo",
+        "BulkheadCode"
+      ],
+      "completed_states": [
+        "Bulkhead activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Bulkhead (Bulkhead) -> SUCCESS! Bulkhead activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Power_Dock",
+          "type": "PowerDock",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Orbital_Uplink",
+          "type": "OrbitalUplink",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Power_Dock activated",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Coolant_Dock activated without RadioactiveSlug",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Power_Dock",
+          "clause": "CellOne",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Dock",
+          "clause": "CellTwo",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Power_Dock"
+      ],
+      "locked_ids": [
+        "Orbital_Uplink"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Power_Dock",
+      "target_queue": [
+        "Power_Dock"
+      ],
+      "thought": "[A1b|INTERACTION_SUCCESS|928t] Obs='OBSERVATION: Interacted with Bulkhead (Bulkhead) -> SUCCESS! Bulkhead activated/opened.' -> INTERACT_TARGET:['Power_Dock'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 400,
+        "tokens_precond": 528,
+        "tokens_q2": 0,
+        "tokens_total": 928,
+        "calls_q1": 2,
+        "calls_precond": 2,
+        "calls_q2": 0,
+        "latency_s": 16.3595,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        7.0
+      ],
+      "inventory": [
+        "BulkheadCode"
+      ],
+      "completed_states": [
+        "Bulkhead activated and stored",
+        "CellOne stored in Power_Dock",
+        "CellTwo stored in Power_Dock",
+        "Power_Dock activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Power_Dock (PowerDock) -> SUCCESS! Stored CellOne, CellTwo in Power_Dock.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Power_Dock activated",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Coolant_Dock activated without RadioactiveSlug",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [],
+      "locked_ids": [
+        "Orbital_Uplink"
+      ],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A1b|INTERACTION_SUCCESS|442t] Obs='OBSERVATION: Interacted with Power_Dock (PowerDock) -> SUCCESS! Stored CellOne, CellTwo in Power_Dock.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 442,
+        "tokens_q2": 0,
+        "tokens_total": 442,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 7.3161,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -1.84,
+        8.63
+      ],
+      "inventory": [
+        "BulkheadCode"
+      ],
+      "completed_states": [
+        "Bulkhead activated and stored",
+        "CellOne stored in Power_Dock",
+        "CellTwo stored in Power_Dock",
+        "Power_Dock activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while exploring.",
+      "q1_audit": [
+        {
+          "id": "Coolant_Dock",
+          "type": "CoolantDock",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Power_Dock activated",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Coolant_Dock activated without RadioactiveSlug",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Coolant_Dock",
+          "clause": "CoolantRod",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [],
+      "locked_ids": [
+        "Orbital_Uplink",
+        "Coolant_Dock"
+      ],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A1b|NEW_ENTITY_SPOTTED|438t] Obs='OBSERVATION: Spotted new entity while exploring.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 189,
+        "tokens_precond": 249,
+        "tokens_q2": 0,
+        "tokens_total": 438,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 7.6255,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        0.2,
+        8.97
+      ],
+      "inventory": [
+        "BulkheadCode"
+      ],
+      "completed_states": [
+        "Bulkhead activated and stored",
+        "CellOne stored in Power_Dock",
+        "CellTwo stored in Power_Dock",
+        "Power_Dock activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while exploring.",
+      "q1_audit": [
+        {
+          "id": "Coolant_Rod",
+          "type": "CoolantRod",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Power_Dock activated",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Coolant_Dock activated without RadioactiveSlug",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Coolant_Dock",
+          "clause": "CoolantRod",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Coolant_Rod"
+      ],
+      "locked_ids": [
+        "Orbital_Uplink",
+        "Coolant_Dock"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Coolant_Rod",
+      "target_queue": [
+        "Coolant_Rod"
+      ],
+      "thought": "[A1b|NEW_ENTITY_SPOTTED|185t] Obs='OBSERVATION: Spotted new entity while exploring.' -> INTERACT_TARGET:['Coolant_Rod'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 185,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 185,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 3.406,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.95,
+        4.05
+      ],
+      "inventory": [
+        "BulkheadCode",
+        "CoolantRod"
+      ],
+      "completed_states": [
+        "Bulkhead activated and stored",
+        "CellOne stored in Power_Dock",
+        "CellTwo stored in Power_Dock",
+        "Power_Dock activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Coolant_Rod (CoolantRod) -> SUCCESS! Collected: CoolantRod.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Power_Dock activated",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Coolant_Dock activated without RadioactiveSlug",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Coolant_Dock",
+          "clause": "CoolantRod",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Coolant_Dock"
+      ],
+      "locked_ids": [
+        "Orbital_Uplink"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Coolant_Dock",
+      "target_queue": [
+        "Coolant_Dock"
+      ],
+      "thought": "[A1b|INTERACTION_SUCCESS|273t] Obs='OBSERVATION: Interacted with Coolant_Rod (CoolantRod) -> SUCCESS! Collected: CoolantRod.' -> INTERACT_TARGET:['Coolant_Dock'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 273,
+        "tokens_q2": 0,
+        "tokens_total": 273,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 4.8157,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        10.0,
+        7.0
+      ],
+      "inventory": [
+        "BulkheadCode"
+      ],
+      "completed_states": [
+        "Bulkhead activated and stored",
+        "CellOne stored in Power_Dock",
+        "CellTwo stored in Power_Dock",
+        "Power_Dock activated and stored",
+        "CoolantRod stored in Coolant_Dock",
+        "Coolant_Dock activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Coolant_Dock (CoolantDock) -> SUCCESS! Stored CoolantRod in Coolant_Dock.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Power_Dock activated",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Coolant_Dock activated without RadioactiveSlug",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Orbital_Uplink"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Orbital_Uplink",
+      "target_queue": [
+        "Orbital_Uplink"
+      ],
+      "thought": "[A1b|INTERACTION_SUCCESS|604t] Obs='OBSERVATION: Interacted with Coolant_Dock (CoolantDock) -> SUCCESS! Stored CoolantRod in Coolant_Dock.' -> INTERACT_TARGET:['Orbital_Uplink'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 604,
+        "tokens_q2": 0,
+        "tokens_total": 604,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 8.7666,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

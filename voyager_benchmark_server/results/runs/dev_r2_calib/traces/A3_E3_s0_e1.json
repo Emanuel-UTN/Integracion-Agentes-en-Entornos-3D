@@ -1,0 +1,457 @@
+{
+  "summary": {
+    "agent_id": "A3",
+    "scenario_id": "E3",
+    "seed": 0,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 1.0,
+    "distance_traveled_m": 68.445,
+    "optimal_distance_m": 68.74,
+    "wall_time_s": 75.23,
+    "subgoals_completed": 6,
+    "subgoals_total": 6,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 6,
+    "llm_calls_total": 15,
+    "calls_q1": 6,
+    "calls_precond": 7,
+    "calls_q2": 2,
+    "tokens_total": 4300,
+    "tokens_q1": 1413,
+    "tokens_precond": 2132,
+    "tokens_q2": 755,
+    "cognitive_latency_total_s": 69.0388,
+    "mean_q2_confidence": 0.2849,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_r2_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-27T14:14:33"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Supply_Chest",
+          "type": "Chest",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Tech_Locker",
+          "type": "Locker",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Workbench",
+          "type": "Workbench",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Final_Vault",
+          "type": "Vault",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Relay_Switch",
+          "type": "Switch",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Brass_Key",
+          "type": "BrassKey",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Relay_Switch",
+        "Brass_Key"
+      ],
+      "locked_ids": [
+        "Supply_Chest",
+        "Tech_Locker",
+        "Workbench",
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Brass_Key",
+      "target_queue": [
+        "Brass_Key"
+      ],
+      "thought": "[A3|MISSION_START|1814t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Brass_Key'] (conf=0.35)",
+      "telemetry": {
+        "tokens_q1": 1413,
+        "tokens_precond": 0,
+        "tokens_q2": 401,
+        "tokens_total": 1814,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 30.8376,
+        "confidence_q2": 0.3493,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.0,
+        -8.0
+      ],
+      "inventory": [
+        "BrassKey"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Brass_Key (BrassKey) -> SUCCESS! Collected: BrassKey.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Supply_Chest",
+          "clause": "BrassKey",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "AlphaCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "BetaCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Switch",
+        "Supply_Chest"
+      ],
+      "locked_ids": [
+        "Tech_Locker",
+        "Workbench",
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Supply_Chest",
+      "target_queue": [
+        "Supply_Chest"
+      ],
+      "thought": "[A3|INTERACTION_SUCCESS|696t] Obs='OBSERVATION: Interacted with Brass_Key (BrassKey) -> SUCCESS! Collected: BrassKey.' -> INTERACT_TARGET:['Supply_Chest'] (conf=0.22)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 342,
+        "tokens_q2": 354,
+        "tokens_total": 696,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 10.4522,
+        "confidence_q2": 0.2206,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        3.97
+      ],
+      "inventory": [
+        "AlphaCore"
+      ],
+      "completed_states": [
+        "BrassKey stored in Supply_Chest"
+      ],
+      "observation": "OBSERVATION: Interacted with Supply_Chest (Chest) -> SUCCESS! Collected: AlphaCore.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Tech_Locker",
+          "clause": "Relay_Switch",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "AlphaCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "BetaCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Switch"
+      ],
+      "locked_ids": [
+        "Tech_Locker",
+        "Workbench",
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_Switch",
+      "target_queue": [
+        "Relay_Switch"
+      ],
+      "thought": "[A3|INTERACTION_SUCCESS|473t] Obs='OBSERVATION: Interacted with Supply_Chest (Chest) -> SUCCESS! Collected: AlphaCore.' -> INTERACT_TARGET:['Relay_Switch'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 473,
+        "tokens_q2": 0,
+        "tokens_total": 473,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 0,
+        "latency_s": 7.5536,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.0,
+        -5.0
+      ],
+      "inventory": [
+        "AlphaCore"
+      ],
+      "completed_states": [
+        "BrassKey stored in Supply_Chest",
+        "Relay_Switch activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Relay_Switch (Switch) -> SUCCESS! Relay_Switch activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Tech_Locker",
+          "clause": "Relay_Switch",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "AlphaCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "BetaCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Tech_Locker"
+      ],
+      "locked_ids": [
+        "Workbench",
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Tech_Locker",
+      "target_queue": [
+        "Tech_Locker"
+      ],
+      "thought": "[A3|INTERACTION_SUCCESS|599t] Obs='OBSERVATION: Interacted with Relay_Switch (Switch) -> SUCCESS! Relay_Switch activated/opened.' -> INTERACT_TARGET:['Tech_Locker'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 599,
+        "tokens_q2": 0,
+        "tokens_total": 599,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 0,
+        "latency_s": 9.2991,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        10.0,
+        3.96
+      ],
+      "inventory": [
+        "AlphaCore",
+        "BetaCore"
+      ],
+      "completed_states": [
+        "BrassKey stored in Supply_Chest",
+        "Relay_Switch activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Tech_Locker (Locker) -> SUCCESS! Collected: BetaCore.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Workbench",
+          "clause": "AlphaCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "BetaCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Workbench"
+      ],
+      "locked_ids": [
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Workbench",
+      "target_queue": [
+        "Workbench"
+      ],
+      "thought": "[A3|INTERACTION_SUCCESS|481t] Obs='OBSERVATION: Interacted with Tech_Locker (Locker) -> SUCCESS! Collected: BetaCore.' -> INTERACT_TARGET:['Workbench'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 481,
+        "tokens_q2": 0,
+        "tokens_total": 481,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 7.0058,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -1.98,
+        6.0
+      ],
+      "inventory": [
+        "MasterUnit"
+      ],
+      "completed_states": [
+        "BrassKey stored in Supply_Chest",
+        "Relay_Switch activated and stored",
+        "AlphaCore stored in Workbench",
+        "BetaCore stored in Workbench"
+      ],
+      "observation": "OBSERVATION: Interacted with Workbench (Workbench) -> SUCCESS! Collected: MasterUnit.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Final_Vault"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Final_Vault",
+      "target_queue": [
+        "Final_Vault"
+      ],
+      "thought": "[A3|INTERACTION_SUCCESS|237t] Obs='OBSERVATION: Interacted with Workbench (Workbench) -> SUCCESS! Collected: MasterUnit.' -> INTERACT_TARGET:['Final_Vault'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 237,
+        "tokens_q2": 0,
+        "tokens_total": 237,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 3.8905,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

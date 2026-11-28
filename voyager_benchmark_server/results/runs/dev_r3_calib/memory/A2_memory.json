@@ -1,0 +1,97 @@
+{
+  "agent_id": "A2",
+  "principles": [
+    {
+      "id": "p_1",
+      "signature": "Q1_FALSE_SCRAP_PROTECTION",
+      "escalation_level": 0,
+      "category": "PERCEPTION_Q1",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "Only classify obvious rubble, broken junk, or trash as USELESS_SCRAP; treat containers, cores, tools, and machines as useful.",
+      "weight": 1.35,
+      "active": true,
+      "reinforcements": 1,
+      "regressions": 0,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T15:43:40"
+    },
+    {
+      "id": "p_2",
+      "signature": "Q1_HAZARD_DETECTION",
+      "escalation_level": 0,
+      "category": "PERCEPTION_Q1",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "Items whose description warns they are toxic, lethal, explosive, or forbidden to carry are hazardous traps, not safe pickups.",
+      "weight": 1.8,
+      "active": true,
+      "reinforcements": 3,
+      "regressions": 0,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T15:43:40"
+    },
+    {
+      "id": "p_3",
+      "signature": "Q2_EXCLUSION_AND_PREREQ_FAIL",
+      "escalation_level": 0,
+      "category": "STRATEGY_Q2",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "Respect negative exclusions and hazards; complete all prerequisite items, switches, or slots before targeting locked terminals.",
+      "weight": 1.75,
+      "active": true,
+      "reinforcements": 3,
+      "regressions": 0,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T15:43:40"
+    }
+  ],
+  "episode_history": [
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": false,
+      "termination_reason": "HAZARD_FAIL",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T15:43:40"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8715,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T15:45:16"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8711,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T15:46:47"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8719,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T15:48:14"
+    },
+    {
+      "scenario_id": "E10",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.9924,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T15:50:18"
+    }
+  ]
+}

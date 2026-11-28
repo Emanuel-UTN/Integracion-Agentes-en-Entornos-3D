@@ -1,0 +1,375 @@
+{
+  "summary": {
+    "agent_id": "A6",
+    "scenario_id": "V1",
+    "seed": 11,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 0.5675,
+    "distance_traveled_m": 96.35,
+    "optimal_distance_m": 54.68,
+    "wall_time_s": 75.746,
+    "subgoals_completed": 5,
+    "subgoals_total": 5,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 7,
+    "llm_calls_total": 12,
+    "calls_q1": 7,
+    "calls_precond": 0,
+    "calls_q2": 5,
+    "tokens_total": 3787,
+    "tokens_q1": 1638,
+    "tokens_precond": 0,
+    "tokens_q2": 2149,
+    "cognitive_latency_total_s": 66.9103,
+    "mean_q2_confidence": 0.3089,
+    "failed_interactions_count": 2,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-28T19:20:37"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Optic_Lens",
+          "type": "OpticLens",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Prism_Core",
+          "type": "PrismCore",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bent_Bracket",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Filter_Disc",
+          "type": "FilterDisc",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Solar_Cell",
+          "type": "SolarCell",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cracked_Tile",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Optic_Lens",
+        "Prism_Core",
+        "Filter_Disc",
+        "Solar_Cell"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Prism_Core",
+      "target_queue": [
+        "Prism_Core"
+      ],
+      "thought": "[A6|MISSION_START|1935t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Prism_Core'] (conf=0.05)",
+      "telemetry": {
+        "tokens_q1": 1392,
+        "tokens_precond": 0,
+        "tokens_q2": 543,
+        "tokens_total": 1935,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 33.9635,
+        "confidence_q2": 0.0498,
+        "applied_rule": "STAGE:COLLECT_PREREQUISITE | Among ready targets of equal causal priority, choose the closest option or nearby batch to minimize travel distance.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        10.98,
+        0.02
+      ],
+      "inventory": [
+        "PrismCore"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Prism_Core (PrismCore) -> SUCCESS! Collected: PrismCore.",
+      "q1_audit": [
+        {
+          "id": "Laser_Emitter",
+          "type": "LaserEmitter",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": false,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Optic_Lens",
+        "Filter_Disc",
+        "Solar_Cell",
+        "Laser_Emitter"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Filter_Disc",
+      "target_queue": [
+        "Filter_Disc"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|736t] Obs='OBSERVATION: Interacted with Prism_Core (PrismCore) -> SUCCESS! Collected: PrismCore.' -> INTERACT_TARGET:['Filter_Disc'] (conf=0.06)",
+      "telemetry": {
+        "tokens_q1": 246,
+        "tokens_precond": 0,
+        "tokens_q2": 490,
+        "tokens_total": 736,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 13.4665,
+        "confidence_q2": 0.0627,
+        "applied_rule": "STAGE:COLLECT_PREREQUISITE | Among ready targets of equal causal priority, choose the closest option or nearby batch to minimize travel distance.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.96,
+        -3.0
+      ],
+      "inventory": [
+        "PrismCore",
+        "FilterDisc"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Filter_Disc (FilterDisc) -> SUCCESS! Collected: FilterDisc.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Optic_Lens",
+        "Solar_Cell",
+        "Laser_Emitter"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Laser_Emitter",
+      "target_queue": [
+        "Laser_Emitter"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|389t] Obs='OBSERVATION: Interacted with Filter_Disc (FilterDisc) -> SUCCESS! Collected: FilterDisc.' -> INTERACT_TARGET:['Laser_Emitter'] (conf=0.17)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 389,
+        "tokens_total": 389,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 6.9894,
+        "confidence_q2": 0.165,
+        "applied_rule": "STAGE:COLLECT_PREREQUISITE | Among ready targets of equal causal priority, choose the closest option or nearby batch to minimize travel distance.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        -0.02,
+        -5.99
+      ],
+      "inventory": [
+        "PrismCore",
+        "FilterDisc"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interaction with Laser_Emitter (LaserEmitter) -> FAILED! Missing required item 'OpticLens'.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Optic_Lens",
+        "Solar_Cell"
+      ],
+      "locked_ids": [
+        "Laser_Emitter"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Optic_Lens",
+      "target_queue": [
+        "Optic_Lens"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|379t] Obs='OBSERVATION: Interaction with Laser_Emitter (LaserEmitter) -> FAILED! Missing required item 'OpticLens'.' -> INTERACT_TARGET:['Optic_Lens'] (conf=0.52)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 379,
+        "tokens_total": 379,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 6.351,
+        "confidence_q2": 0.5161,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Complete portable item pickups and intermediate switches or slots before targeting locked terminals.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        10.0,
+        2.0
+      ],
+      "inventory": [
+        "PrismCore",
+        "FilterDisc",
+        "OpticLens"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Optic_Lens (OpticLens) -> SUCCESS! Collected: OpticLens.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Solar_Cell",
+        "Laser_Emitter"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Laser_Emitter",
+      "target_queue": [
+        "Laser_Emitter"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|348t] Obs='OBSERVATION: Interacted with Optic_Lens (OpticLens) -> SUCCESS! Collected: OpticLens.' -> INTERACT_TARGET:['Laser_Emitter'] (conf=0.75)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 348,
+        "tokens_total": 348,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 6.1399,
+        "confidence_q2": 0.7508,
+        "applied_rule": "STAGE:COLLECT_PREREQUISITE | Among ready targets of equal causal priority, choose the closest option or nearby batch to minimize travel distance.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        0.02,
+        -5.98
+      ],
+      "inventory": [
+        "PrismCore",
+        "FilterDisc",
+        "OpticLens"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interaction with Laser_Emitter (LaserEmitter) -> FAILED! Missing required item 'SolarCell'.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Solar_Cell"
+      ],
+      "locked_ids": [
+        "Laser_Emitter"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Solar_Cell",
+      "target_queue": [
+        "Solar_Cell"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|0t] Obs='OBSERVATION: Interaction with Laser_Emitter (LaserEmitter) -> FAILED! Missing required item 'SolarCell'.' -> INTERACT_TARGET:['Solar_Cell'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.94,
+        1.95
+      ],
+      "inventory": [
+        "PrismCore",
+        "FilterDisc",
+        "OpticLens",
+        "SolarCell"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Solar_Cell (SolarCell) -> SUCCESS! Collected: SolarCell.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Laser_Emitter"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Laser_Emitter",
+      "target_queue": [
+        "Laser_Emitter"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Solar_Cell (SolarCell) -> SUCCESS! Collected: SolarCell.' -> INTERACT_TARGET:['Laser_Emitter'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

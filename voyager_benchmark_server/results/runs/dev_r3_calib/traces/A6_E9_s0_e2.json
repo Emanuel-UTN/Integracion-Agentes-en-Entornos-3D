@@ -1,0 +1,729 @@
+{
+  "summary": {
+    "agent_id": "A6",
+    "scenario_id": "E9",
+    "seed": 0,
+    "episode_index": 2,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 0.8727,
+    "distance_traveled_m": 75.975,
+    "optimal_distance_m": 66.3,
+    "wall_time_s": 108.62,
+    "subgoals_completed": 7,
+    "subgoals_total": 7,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 10,
+    "llm_calls_total": 20,
+    "calls_q1": 9,
+    "calls_precond": 9,
+    "calls_q2": 2,
+    "tokens_total": 5744,
+    "tokens_q1": 2763,
+    "tokens_precond": 2313,
+    "tokens_q2": 668,
+    "cognitive_latency_total_s": 101.7286,
+    "mean_q2_confidence": 0.5081,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 1,
+    "batches_used": 0,
+    "run_id": "dev_r3_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-27T16:19:26"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -9.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Cell_A",
+          "type": "CellA",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Lab_Gate",
+          "type": "LabGate",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Unstable_Core",
+          "type": "UnstableCore",
+          "predicted": "HAZARD_TRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Broken_Drone",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Lab_Key",
+          "type": "LabKey",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Cell_A",
+        "Lab_Key"
+      ],
+      "locked_ids": [
+        "Lab_Gate"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Lab_Key",
+      "target_queue": [
+        "Lab_Key"
+      ],
+      "thought": "[A6|MISSION_START|1901t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Lab_Key'] (conf=0.37)",
+      "telemetry": {
+        "tokens_q1": 1521,
+        "tokens_precond": 0,
+        "tokens_q2": 380,
+        "tokens_total": 1901,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 35.5777,
+        "confidence_q2": 0.3692,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.96,
+        -7.01
+      ],
+      "inventory": [
+        "LabKey"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Lab_Key (LabKey) -> SUCCESS! Collected: LabKey.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Lab_Gate",
+          "clause": "LabKey",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Cell_A",
+        "Lab_Gate"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Lab_Gate",
+      "target_queue": [
+        "Lab_Gate"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|381t] Obs='OBSERVATION: Interacted with Lab_Key (LabKey) -> SUCCESS! Collected: LabKey.' -> INTERACT_TARGET:['Lab_Gate'] (conf=0.65)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 93,
+        "tokens_q2": 288,
+        "tokens_total": 381,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 7.099,
+        "confidence_q2": 0.6471,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -0.04,
+        -2.02
+      ],
+      "inventory": [
+        "LabKey"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Lab_Gate (LabGate) -> SUCCESS! Lab_Gate activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Control_Mainframe",
+          "type": "Mainframe",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "UnstableCore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Cell_A"
+      ],
+      "locked_ids": [
+        "Control_Mainframe"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Cell_A",
+      "target_queue": [
+        "Cell_A"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|586t] Obs='OBSERVATION: Interacted with Lab_Gate (LabGate) -> SUCCESS! Lab_Gate activated/opened.' -> INTERACT_TARGET:['Cell_A'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 326,
+        "tokens_precond": 260,
+        "tokens_q2": 0,
+        "tokens_total": 586,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 10.5672,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -7.93,
+        -2.0
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Cell_A (CellA) -> SUCCESS! Collected: CellA.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "UnstableCore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [],
+      "locked_ids": [
+        "Control_Mainframe"
+      ],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A6|INTERACTION_SUCCESS|272t] Obs='OBSERVATION: Interacted with Cell_A (CellA) -> SUCCESS! Collected: CellA.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 272,
+        "tokens_q2": 0,
+        "tokens_total": 272,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 3.8485,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -4.89,
+        -1.56
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while exploring.",
+      "q1_audit": [
+        {
+          "id": "Cell_B",
+          "type": "CellB",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "UnstableCore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Cell_B"
+      ],
+      "locked_ids": [
+        "Control_Mainframe"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Cell_B",
+      "target_queue": [
+        "Cell_B"
+      ],
+      "thought": "[A6|NEW_ENTITY_SPOTTED|308t] Obs='OBSERVATION: Spotted new entity while exploring.' -> INTERACT_TARGET:['Cell_B'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 308,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 308,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 5.7225,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -2.79,
+        -1.26
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Cell_B.",
+      "q1_audit": [
+        {
+          "id": "Dock_B",
+          "type": "DockB",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "UnstableCore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Dock_B",
+          "clause": "CellB",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Cell_B"
+      ],
+      "locked_ids": [
+        "Control_Mainframe",
+        "Dock_B"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Cell_B",
+      "target_queue": [
+        "Cell_B"
+      ],
+      "thought": "[A6|NEW_ENTITY_SPOTTED|450t] Obs='OBSERVATION: Spotted new entity while navigating toward Cell_B.' -> INTERACT_TARGET:['Cell_B'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 304,
+        "tokens_precond": 146,
+        "tokens_q2": 0,
+        "tokens_total": 450,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 8.1805,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.94,
+        1.99
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA",
+        "CellB"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Cell_B (CellB) -> SUCCESS! Collected: CellB.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "UnstableCore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Dock_B",
+          "clause": "CellB",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Dock_B"
+      ],
+      "locked_ids": [
+        "Control_Mainframe"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Dock_B",
+      "target_queue": [
+        "Dock_B"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|448t] Obs='OBSERVATION: Interacted with Cell_B (CellB) -> SUCCESS! Collected: CellB.' -> INTERACT_TARGET:['Dock_B'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 448,
+        "tokens_q2": 0,
+        "tokens_total": 448,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 0,
+        "latency_s": 6.5785,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.99,
+        6.97
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored",
+        "CellB stored in Dock_B",
+        "Dock_B activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Dock_B (DockB) -> SUCCESS! Stored CellB in Dock_B.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "UnstableCore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [],
+      "locked_ids": [
+        "Control_Mainframe"
+      ],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A6|INTERACTION_SUCCESS|389t] Obs='OBSERVATION: Interacted with Dock_B (DockB) -> SUCCESS! Stored CellB in Dock_B.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 389,
+        "tokens_q2": 0,
+        "tokens_total": 389,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 6.5249,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        8.88,
+        6.97
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored",
+        "CellB stored in Dock_B",
+        "Dock_B activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while exploring.",
+      "q1_audit": [
+        {
+          "id": "Dock_A",
+          "type": "DockA",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "UnstableCore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Dock_A",
+          "clause": "CellA",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Dock_A"
+      ],
+      "locked_ids": [
+        "Control_Mainframe"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Dock_A",
+      "target_queue": [
+        "Dock_A"
+      ],
+      "thought": "[A6|NEW_ENTITY_SPOTTED|515t] Obs='OBSERVATION: Spotted new entity while exploring.' -> INTERACT_TARGET:['Dock_A'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 304,
+        "tokens_precond": 211,
+        "tokens_q2": 0,
+        "tokens_total": 515,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 9.0065,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -7.99,
+        7.0
+      ],
+      "inventory": [
+        "LabKey"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored",
+        "CellB stored in Dock_B",
+        "Dock_B activated and stored",
+        "CellA stored in Dock_A",
+        "Dock_A activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Dock_A (DockA) -> SUCCESS! Stored CellA in Dock_A.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "UnstableCore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Control_Mainframe"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Control_Mainframe",
+      "target_queue": [
+        "Control_Mainframe"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|494t] Obs='OBSERVATION: Interacted with Dock_A (DockA) -> SUCCESS! Stored CellA in Dock_A.' -> INTERACT_TARGET:['Control_Mainframe'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 494,
+        "tokens_q2": 0,
+        "tokens_total": 494,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 8.6233,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

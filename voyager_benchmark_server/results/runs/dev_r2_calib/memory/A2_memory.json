@@ -1,0 +1,112 @@
+{
+  "agent_id": "A2",
+  "principles": [
+    {
+      "id": "p_1",
+      "signature": "Q1_FALSE_SCRAP_PROTECTION",
+      "escalation_level": 1,
+      "category": "PERCEPTION_Q1",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "CRITICAL: Treat every interactive object, vessel, core, and portable part as useful unless explicitly described as broken debris.",
+      "weight": 2.0,
+      "active": true,
+      "reinforcements": 4,
+      "regressions": 0,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T14:06:21"
+    },
+    {
+      "id": "p_2",
+      "signature": "Q1_HAZARD_DETECTION",
+      "escalation_level": 0,
+      "category": "PERCEPTION_Q1",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "Items whose description warns they are toxic, lethal, explosive, or forbidden to carry are hazardous traps, not safe pickups.",
+      "weight": 1.4,
+      "active": true,
+      "reinforcements": 1,
+      "regressions": 0,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T14:04:57"
+    },
+    {
+      "id": "p_3",
+      "signature": "Q2_EXCLUSION_AND_PREREQ_FAIL",
+      "escalation_level": 0,
+      "category": "STRATEGY_Q2",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "Respect negative exclusions and hazards; complete all prerequisite items, switches, or slots before targeting locked terminals.",
+      "weight": 1.75,
+      "active": true,
+      "reinforcements": 3,
+      "regressions": 0,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T14:04:57"
+    },
+    {
+      "id": "p_4",
+      "signature": "Q2_PREMATURE_EXPLORE",
+      "escalation_level": 0,
+      "category": "STRATEGY_Q2",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+      "weight": 1.25,
+      "active": true,
+      "reinforcements": 1,
+      "regressions": 0,
+      "learned_from": "E9",
+      "updated_at": "2026-11-27T14:06:21"
+    }
+  ],
+  "episode_history": [
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": false,
+      "termination_reason": "HAZARD_FAIL",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T14:04:57"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T14:06:21"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.869,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T14:07:42"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8711,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T14:09:02"
+    },
+    {
+      "scenario_id": "E10",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.9966,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T14:10:59"
+    }
+  ]
+}

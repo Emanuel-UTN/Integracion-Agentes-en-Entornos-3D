@@ -1,0 +1,551 @@
+{
+  "summary": {
+    "agent_id": "A6",
+    "scenario_id": "E2",
+    "seed": 0,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "TIMEOUT",
+    "spl": 0.0,
+    "distance_traveled_m": 79.577,
+    "optimal_distance_m": 82.49,
+    "wall_time_s": 122.832,
+    "subgoals_completed": 5,
+    "subgoals_total": 7,
+    "subgoals_completed_ratio": 0.7143,
+    "cognitive_events_total": 8,
+    "llm_calls_total": 22,
+    "calls_q1": 7,
+    "calls_precond": 7,
+    "calls_q2": 8,
+    "tokens_total": 6086,
+    "tokens_q1": 1557,
+    "tokens_precond": 2017,
+    "tokens_q2": 2512,
+    "cognitive_latency_total_s": 115.6121,
+    "mean_q2_confidence": 0.1916,
+    "failed_interactions_count": 1,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_r1_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-26T01:19:57"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -7.5
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Slot_Logic",
+          "type": "LogicSlot",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Main_PC",
+          "type": "PC",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Fuse_01",
+          "type": "Fuse",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Battery_01",
+          "type": "Battery",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Circuit_01",
+          "type": "Circuit",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Fuse_01",
+        "Battery_01",
+        "Circuit_01"
+      ],
+      "locked_ids": [
+        "Slot_Logic",
+        "Main_PC"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Circuit_01",
+      "target_queue": [
+        "Circuit_01"
+      ],
+      "thought": "[A6|MISSION_START|1534t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Circuit_01'] (conf=0.08)",
+      "telemetry": {
+        "tokens_q1": 1113,
+        "tokens_precond": 0,
+        "tokens_q2": 421,
+        "tokens_total": 1534,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 30.7129,
+        "confidence_q2": 0.077,
+        "applied_rule": "STAGE:COLLECT_PREREQUISITE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -4.93,
+        -7.01
+      ],
+      "inventory": [
+        "Circuit"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Circuit_01 (Circuit) -> SUCCESS! Collected: Circuit.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Slot_Logic",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Fuse_01",
+        "Battery_01",
+        "Slot_Logic"
+      ],
+      "locked_ids": [
+        "Main_PC"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Fuse_01",
+      "target_queue": [
+        "Fuse_01"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|436t] Obs='OBSERVATION: Interacted with Circuit_01 (Circuit) -> SUCCESS! Collected: Circuit.' -> INTERACT_TARGET:['Fuse_01'] (conf=0.23)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 104,
+        "tokens_q2": 332,
+        "tokens_total": 436,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 8.897,
+        "confidence_q2": 0.2273,
+        "applied_rule": "STAGE:COLLECT_PREREQUISITE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.0,
+        -7.0
+      ],
+      "inventory": [
+        "Circuit",
+        "Fuse"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Fuse_01 (Fuse) -> SUCCESS! Collected: Fuse.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Slot_Logic",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Battery_01",
+        "Slot_Logic"
+      ],
+      "locked_ids": [
+        "Main_PC"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Slot_Logic",
+      "target_queue": [
+        "Slot_Logic"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|400t] Obs='OBSERVATION: Interacted with Fuse_01 (Fuse) -> SUCCESS! Collected: Fuse.' -> INTERACT_TARGET:['Slot_Logic'] (conf=0.08)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 116,
+        "tokens_q2": 284,
+        "tokens_total": 400,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 7.5924,
+        "confidence_q2": 0.076,
+        "applied_rule": "STAGE:COLLECT_PREREQUISITE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        8.21,
+        -6.21
+      ],
+      "inventory": [
+        "Circuit",
+        "Fuse"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Slot_Logic.",
+      "q1_audit": [
+        {
+          "id": "Slot_Energy",
+          "type": "EnergySlot",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Slot_Logic",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Slot_Energy",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Battery_01",
+        "Slot_Logic"
+      ],
+      "locked_ids": [
+        "Main_PC",
+        "Slot_Energy"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Battery_01",
+      "target_queue": [
+        "Battery_01"
+      ],
+      "thought": "[A6|NEW_ENTITY_SPOTTED|731t] Obs='OBSERVATION: Spotted new entity while navigating toward Slot_Logic.' -> INTERACT_TARGET:['Battery_01'] (conf=0.16)",
+      "telemetry": {
+        "tokens_q1": 222,
+        "tokens_precond": 196,
+        "tokens_q2": 313,
+        "tokens_total": 731,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 12.6316,
+        "confidence_q2": 0.1609,
+        "applied_rule": "STAGE:COLLECT_PREREQUISITE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -7.94,
+        -6.0
+      ],
+      "inventory": [
+        "Circuit",
+        "Fuse",
+        "Battery"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Battery_01 (Battery) -> SUCCESS! Collected: Battery.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Slot_Logic",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Slot_Energy",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Slot_Logic",
+        "Slot_Energy"
+      ],
+      "locked_ids": [
+        "Main_PC"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Slot_Energy",
+      "target_queue": [
+        "Slot_Energy"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|496t] Obs='OBSERVATION: Interacted with Battery_01 (Battery) -> SUCCESS! Collected: Battery.' -> INTERACT_TARGET:['Slot_Energy'] (conf=0.09)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 216,
+        "tokens_q2": 280,
+        "tokens_total": 496,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 9.0476,
+        "confidence_q2": 0.0892,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -6.44,
+        -4.48
+      ],
+      "inventory": [
+        "Circuit",
+        "Fuse",
+        "Battery"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Slot_Energy.",
+      "q1_audit": [
+        {
+          "id": "Slot_Protection",
+          "type": "ProtectionSlot",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Slot_Logic",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Slot_Energy",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Slot_Protection",
+          "clause": "Fuse",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Slot_Logic",
+        "Slot_Energy",
+        "Slot_Protection"
+      ],
+      "locked_ids": [
+        "Main_PC"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Slot_Protection",
+      "target_queue": [
+        "Slot_Protection"
+      ],
+      "thought": "[A6|NEW_ENTITY_SPOTTED|853t] Obs='OBSERVATION: Spotted new entity while navigating toward Slot_Energy.' -> INTERACT_TARGET:['Slot_Protection'] (conf=0.30)",
+      "telemetry": {
+        "tokens_q1": 222,
+        "tokens_precond": 304,
+        "tokens_q2": 327,
+        "tokens_total": 853,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 15.0306,
+        "confidence_q2": 0.2991,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.93,
+        4.96
+      ],
+      "inventory": [
+        "Circuit",
+        "Battery"
+      ],
+      "completed_states": [
+        "Fuse stored in Slot_Protection",
+        "Slot_Protection activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Slot_Protection (ProtectionSlot) -> SUCCESS! Stored Fuse in Slot_Protection.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Slot_Logic",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Main_PC",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Main_PC",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Main_PC",
+          "clause": "Fuse",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Slot_Energy",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Slot_Logic",
+        "Main_PC",
+        "Slot_Energy"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Main_PC",
+      "target_queue": [
+        "Main_PC"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|1005t] Obs='OBSERVATION: Interacted with Slot_Protection (ProtectionSlot) -> SUCCESS! Stored Fuse in Slot_Protection.' -> INTERACT_TARGET:['Main_PC'] (conf=0.47)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 727,
+        "tokens_q2": 278,
+        "tokens_total": 1005,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 21.0934,
+        "confidence_q2": 0.4653,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        0.0,
+        -1.0
+      ],
+      "inventory": [
+        "Circuit",
+        "Battery"
+      ],
+      "completed_states": [
+        "Fuse stored in Slot_Protection",
+        "Slot_Protection activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Main_PC (PC) -> FAILED! Prerequisite 'Slot_Energy' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Slot_Logic",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Slot_Energy",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Slot_Logic",
+        "Slot_Energy"
+      ],
+      "locked_ids": [
+        "Main_PC"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Slot_Energy",
+      "target_queue": [
+        "Slot_Energy"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|631t] Obs='OBSERVATION: Interaction with Main_PC (PC) -> FAILED! Prerequisite 'Slot_Energy' not yet activated/stored.' -> INTERACT_TARGET:['Slot_Energy'] (conf=0.14)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 354,
+        "tokens_q2": 277,
+        "tokens_total": 631,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 10.6066,
+        "confidence_q2": 0.1378,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    }
+  ]
+}

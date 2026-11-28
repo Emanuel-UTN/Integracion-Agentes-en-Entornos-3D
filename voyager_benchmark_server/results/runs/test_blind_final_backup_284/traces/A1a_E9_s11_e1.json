@@ -1,0 +1,293 @@
+{
+  "summary": {
+    "agent_id": "A1a",
+    "scenario_id": "E9",
+    "seed": 11,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "HAZARD_FAIL",
+    "spl": 0.0,
+    "distance_traveled_m": 29.358,
+    "optimal_distance_m": 66.04,
+    "wall_time_s": 50.382,
+    "subgoals_completed": 3,
+    "subgoals_total": 7,
+    "subgoals_completed_ratio": 0.4286,
+    "cognitive_events_total": 4,
+    "llm_calls_total": 14,
+    "calls_q1": 7,
+    "calls_precond": 4,
+    "calls_q2": 3,
+    "tokens_total": 2897,
+    "tokens_q1": 1233,
+    "tokens_precond": 574,
+    "tokens_q2": 1090,
+    "cognitive_latency_total_s": 47.4428,
+    "mean_q2_confidence": 0.432,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-27T22:11:47"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        9.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Lab_Key",
+          "type": "LabKey",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cell_A",
+          "type": "CellA",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Lab_Gate",
+          "type": "LabGate",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Unstable_Core",
+          "type": "UnstableCore",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Broken_Drone",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Lab_Key",
+        "Cell_A",
+        "Unstable_Core"
+      ],
+      "locked_ids": [
+        "Lab_Gate"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Lab_Key",
+      "target_queue": [
+        "Lab_Key"
+      ],
+      "thought": "[A1a|MISSION_START|1271t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Lab_Key'] (conf=0.45)",
+      "telemetry": {
+        "tokens_q1": 865,
+        "tokens_precond": 0,
+        "tokens_q2": 406,
+        "tokens_total": 1271,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 20.9233,
+        "confidence_q2": 0.4466,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.93,
+        7.01
+      ],
+      "inventory": [
+        "LabKey"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Lab_Key (LabKey) -> SUCCESS! Collected: LabKey.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Lab_Gate",
+          "clause": "LabKey",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Cell_A",
+        "Unstable_Core",
+        "Lab_Gate"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Cell_A",
+      "target_queue": [
+        "Cell_A"
+      ],
+      "thought": "[A1a|INTERACTION_SUCCESS|473t] Obs='OBSERVATION: Interacted with Lab_Key (LabKey) -> SUCCESS! Collected: LabKey.' -> INTERACT_TARGET:['Cell_A'] (conf=0.19)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 93,
+        "tokens_q2": 380,
+        "tokens_total": 473,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 7.4592,
+        "confidence_q2": 0.1934,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        10.0,
+        4.04
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Cell_A (CellA) -> SUCCESS! Collected: CellA.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Lab_Gate",
+          "clause": "LabKey",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Unstable_Core",
+        "Lab_Gate"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Lab_Gate",
+      "target_queue": [
+        "Lab_Gate"
+      ],
+      "thought": "[A1a|INTERACTION_SUCCESS|415t] Obs='OBSERVATION: Interacted with Cell_A (CellA) -> SUCCESS! Collected: CellA.' -> INTERACT_TARGET:['Lab_Gate'] (conf=0.66)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 111,
+        "tokens_q2": 304,
+        "tokens_total": 415,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 6.7039,
+        "confidence_q2": 0.6561,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        1.08,
+        2.02
+      ],
+      "inventory": [
+        "LabKey",
+        "CellA"
+      ],
+      "completed_states": [
+        "Lab_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Lab_Gate (LabGate) -> SUCCESS! Lab_Gate activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Dock_B",
+          "type": "DockB",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Control_Mainframe",
+          "type": "Mainframe",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_A activated",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Control_Mainframe",
+          "clause": "Dock_B activated without UnstableCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Dock_B",
+          "clause": "CellB",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Unstable_Core"
+      ],
+      "locked_ids": [
+        "Control_Mainframe",
+        "Dock_B"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Unstable_Core",
+      "target_queue": [
+        "Unstable_Core"
+      ],
+      "thought": "[A1a|INTERACTION_SUCCESS|738t] Obs='OBSERVATION: Interacted with Lab_Gate (LabGate) -> SUCCESS! Lab_Gate activated/opened.' -> INTERACT_TARGET:['Unstable_Core'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 368,
+        "tokens_precond": 370,
+        "tokens_q2": 0,
+        "tokens_total": 738,
+        "calls_q1": 2,
+        "calls_precond": 2,
+        "calls_q2": 0,
+        "latency_s": 12.3564,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

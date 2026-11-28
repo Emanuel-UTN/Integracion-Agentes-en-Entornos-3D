@@ -1,0 +1,263 @@
+{
+  "summary": {
+    "agent_id": "A5",
+    "scenario_id": "V2",
+    "seed": 12,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 1.0,
+    "distance_traveled_m": 35.334,
+    "optimal_distance_m": 35.34,
+    "wall_time_s": 28.882,
+    "subgoals_completed": 4,
+    "subgoals_total": 4,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 4,
+    "llm_calls_total": 12,
+    "calls_q1": 6,
+    "calls_precond": 2,
+    "calls_q2": 4,
+    "tokens_total": 1281,
+    "tokens_q1": 528,
+    "tokens_precond": 145,
+    "tokens_q2": 608,
+    "cognitive_latency_total_s": 25.4428,
+    "mean_q2_confidence": 0.3788,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 2,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-28T18:12:07"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -7.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Biohazard_Spore",
+          "type": "BiohazardSpore",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Cracked_Petri",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bio_Barrier",
+          "type": "BioBarrier",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Catalyst_Ampoule",
+          "type": "CatalystAmpoule",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Neutralizer_Gel",
+          "type": "NeutralizerGel",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Biohazard_Spore",
+        "Bio_Barrier",
+        "Catalyst_Ampoule",
+        "Neutralizer_Gel"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Neutralizer_Gel",
+      "target_queue": [
+        "Neutralizer_Gel"
+      ],
+      "thought": "[A5|MISSION_START|617t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Neutralizer_Gel'] (conf=0.15)",
+      "telemetry": {
+        "tokens_q1": 434,
+        "tokens_precond": 0,
+        "tokens_q2": 183,
+        "tokens_total": 617,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 12.6822,
+        "confidence_q2": 0.1521,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -7.0,
+        -5.0
+      ],
+      "inventory": [
+        "NeutralizerGel"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Neutralizer_Gel (NeutralizerGel) -> SUCCESS! Collected: NeutralizerGel.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Biohazard_Spore",
+        "Bio_Barrier",
+        "Catalyst_Ampoule"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Bio_Barrier",
+      "target_queue": [
+        "Bio_Barrier"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|151t] Obs='OBSERVATION: Interacted with Neutralizer_Gel (NeutralizerGel) -> SUCCESS! Collected: NeutralizerGel.' -> INTERACT_TARGET:['Bio_Barrier'] (conf=0.48)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 151,
+        "tokens_total": 151,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 2.4607,
+        "confidence_q2": 0.4817,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        0.0,
+        -1.0
+      ],
+      "inventory": [
+        "NeutralizerGel"
+      ],
+      "completed_states": [
+        "Bio_Barrier activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Bio_Barrier (BioBarrier) -> SUCCESS! Bio_Barrier activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Centrifuge_Unit",
+          "type": "CentrifugeUnit",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Centrifuge_Unit",
+          "clause": "CatalystAmpoule without BiohazardSpore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Biohazard_Spore",
+        "Catalyst_Ampoule"
+      ],
+      "locked_ids": [
+        "Centrifuge_Unit"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Catalyst_Ampoule",
+      "target_queue": [
+        "Catalyst_Ampoule"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|308t] Obs='OBSERVATION: Interacted with Bio_Barrier (BioBarrier) -> SUCCESS! Bio_Barrier activated/opened.' -> INTERACT_TARGET:['Catalyst_Ampoule'] (conf=0.23)",
+      "telemetry": {
+        "tokens_q1": 94,
+        "tokens_precond": 65,
+        "tokens_q2": 149,
+        "tokens_total": 308,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 6.304,
+        "confidence_q2": 0.2338,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.94,
+        -1.0
+      ],
+      "inventory": [
+        "NeutralizerGel",
+        "CatalystAmpoule"
+      ],
+      "completed_states": [
+        "Bio_Barrier activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Catalyst_Ampoule (CatalystAmpoule) -> SUCCESS! Collected: CatalystAmpoule.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Centrifuge_Unit",
+          "clause": "CatalystAmpoule without BiohazardSpore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Biohazard_Spore",
+        "Centrifuge_Unit"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Centrifuge_Unit",
+      "target_queue": [
+        "Centrifuge_Unit"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|205t] Obs='OBSERVATION: Interacted with Catalyst_Ampoule (CatalystAmpoule) -> SUCCESS! Collected: CatalystAmpoule.' -> INTERACT_TARGET:['Centrifuge_Unit'] (conf=0.65)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 80,
+        "tokens_q2": 125,
+        "tokens_total": 205,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 3.9959,
+        "confidence_q2": 0.6475,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

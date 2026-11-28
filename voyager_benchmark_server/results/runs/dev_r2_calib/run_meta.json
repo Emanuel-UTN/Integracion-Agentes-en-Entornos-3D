@@ -1,0 +1,7 @@
+{
+  "run_id": "dev_r2_calib",
+  "phase": "dev",
+  "notes": "R2: Fix ScanFOV E6 + Precond pool isolation & cache + Timeout 240s + A1a-A6 polish.",
+  "started_at": "2026-11-27T13:16:52",
+  "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_r2_calib"
+}

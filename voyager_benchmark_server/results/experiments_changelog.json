@@ -1,0 +1,37 @@
+[
+  {
+    "run_id": "dev_r1_calib",
+    "phase": "dev",
+    "notes": "Fix 1 (affirmative negative-exclusion) + Fix 2 (A3/A6 safety & noun isolation). Full A0-A6 sweep on seed 0.",
+    "started_at": "2026-11-25T23:42:37",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_r1_calib"
+  },
+  {
+    "run_id": "dev_r2_calib",
+    "phase": "dev",
+    "notes": "R2: Fix ScanFOV E6 + Precond pool isolation & cache + Timeout 240s + A1a-A6 polish.",
+    "started_at": "2026-11-27T13:16:52",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_r2_calib"
+  },
+  {
+    "run_id": "dev_r3_calib",
+    "phase": "dev",
+    "notes": "R3 final polish: A2 safe hazard rollback + A3 affordances + A6 inherits A3 Q1 & cached Base Precond",
+    "started_at": "2026-11-27T15:35:15",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_r3_calib"
+  },
+  {
+    "run_id": "dev_r3b_check",
+    "phase": "dev",
+    "notes": "R3 final polish: A2 safe hazard rollback + A3 affordances + A6 inherits A3 Q1 & cached Base Precond",
+    "started_at": "2026-11-27T17:25:09",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_r3b_check"
+  },
+  {
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "notes": "Frozen A0-A6 blind validation on unseen seeds (10,11,12) and unseen scenarios (V1-V4).",
+    "started_at": "2026-11-27T20:43:14",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\test_blind_final"
+  }
+]

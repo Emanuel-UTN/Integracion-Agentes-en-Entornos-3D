@@ -1,0 +1,33 @@
+{
+  "agent_id": "A6",
+  "principles": [],
+  "episode_history": [
+    {
+      "scenario_id": "E2",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.9219,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T17:32:34"
+    },
+    {
+      "scenario_id": "E5",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 1.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T17:33:21"
+    },
+    {
+      "scenario_id": "E10",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 1.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-27T17:35:56"
+    }
+  ]
+}

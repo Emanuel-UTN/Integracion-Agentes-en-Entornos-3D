@@ -1,0 +1,7 @@
+{
+  "run_id": "dev_r1_calib",
+  "phase": "dev",
+  "notes": "Fix 1 (affirmative negative-exclusion) + Fix 2 (A3/A6 safety & noun isolation). Full A0-A6 sweep on seed 0.",
+  "started_at": "2026-11-25T23:42:37",
+  "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_r1_calib"
+}

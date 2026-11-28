@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "agent_id": "A6",
+    "scenario_id": "V4",
+    "seed": 12,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "STALLED",
+    "spl": 0.0,
+    "distance_traveled_m": 12.993,
+    "optimal_distance_m": 87.93,
+    "wall_time_s": 38.571,
+    "subgoals_completed": 2,
+    "subgoals_total": 8,
+    "subgoals_completed_ratio": 0.25,
+    "cognitive_events_total": 3,
+    "llm_calls_total": 8,
+    "calls_q1": 6,
+    "calls_precond": 1,
+    "calls_q2": 1,
+    "tokens_total": 1888,
+    "tokens_q1": 1399,
+    "tokens_precond": 115,
+    "tokens_q2": 374,
+    "cognitive_latency_total_s": 37.0946,
+    "mean_q2_confidence": 0.1746,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 1,
+    "redundant_replans": 0,
+    "batches_used": 1,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-28T19:34:59"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -10.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Radioactive_Slug",
+          "type": "RadioactiveSlug",
+          "predicted": "HAZARD_TRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bent_Antenna",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bulkhead",
+          "type": "Bulkhead",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bulkhead_Code",
+          "type": "BulkheadCode",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Cell_One",
+          "type": "CellOne",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cell_Two",
+          "type": "CellTwo",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Cell_One",
+        "Cell_Two"
+      ],
+      "locked_ids": [
+        "Bulkhead"
+      ],
+      "directive": "INTERACT_BATCH",
+      "target_id": "Cell_One",
+      "target_queue": [
+        "Cell_One",
+        "Cell_Two"
+      ],
+      "thought": "[A6|MISSION_START|1773t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_BATCH:['Cell_One', 'Cell_Two'] (conf=0.17)",
+      "telemetry": {
+        "tokens_q1": 1399,
+        "tokens_precond": 0,
+        "tokens_q2": 374,
+        "tokens_total": 1773,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 34.4133,
+        "confidence_q2": 0.1746,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": true
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        -6.03
+      ],
+      "inventory": [
+        "CellOne",
+        "CellTwo"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Cell_Two (CellTwo) -> SUCCESS! Collected: CellTwo.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Bulkhead",
+          "clause": "BulkheadCode",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [],
+      "locked_ids": [
+        "Bulkhead"
+      ],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A6|INTERACTION_SUCCESS|115t] Obs='OBSERVATION: Interacted with Cell_Two (CellTwo) -> SUCCESS! Collected: CellTwo.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 115,
+        "tokens_q2": 0,
+        "tokens_total": 115,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.681,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "FRONTIER_EXHAUSTED",
+      "agent_pos_xz": [
+        -10.0,
+        -6.03
+      ],
+      "inventory": [
+        "CellOne",
+        "CellTwo"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: All reachable areas have been visually inspected.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Bulkhead",
+          "clause": "BulkheadCode",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [],
+      "locked_ids": [
+        "Bulkhead"
+      ],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A6|FRONTIER_EXHAUSTED|0t] Obs='OBSERVATION: All reachable areas have been visually inspected.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0003,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

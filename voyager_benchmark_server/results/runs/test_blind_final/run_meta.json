@@ -1,0 +1,7 @@
+{
+  "run_id": "test_blind_final",
+  "phase": "validation_blind",
+  "notes": "Frozen A0-A6 blind validation on unseen seeds (10,11,12) and unseen scenarios (V1-V4).",
+  "started_at": "2026-11-27T20:43:14",
+  "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\test_blind_final"
+}

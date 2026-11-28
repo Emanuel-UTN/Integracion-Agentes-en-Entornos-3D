@@ -1,0 +1,282 @@
+{
+  "summary": {
+    "agent_id": "A5",
+    "scenario_id": "V4",
+    "seed": 10,
+    "episode_index": 3,
+    "success": false,
+    "termination_reason": "HAZARD_FAIL",
+    "spl": 0.0,
+    "distance_traveled_m": 23.522,
+    "optimal_distance_m": 87.47,
+    "wall_time_s": 28.466,
+    "subgoals_completed": 2,
+    "subgoals_total": 8,
+    "subgoals_completed_ratio": 0.25,
+    "cognitive_events_total": 4,
+    "llm_calls_total": 13,
+    "calls_q1": 7,
+    "calls_precond": 2,
+    "calls_q2": 4,
+    "tokens_total": 1323,
+    "tokens_q1": 588,
+    "tokens_precond": 114,
+    "tokens_q2": 621,
+    "cognitive_latency_total_s": 26.1344,
+    "mean_q2_confidence": 0.357,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 2,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-28T18:15:42"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        10.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Bulkhead_Code",
+          "type": "BulkheadCode",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Radioactive_Slug",
+          "type": "RadioactiveSlug",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Bent_Antenna",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bulkhead",
+          "type": "Bulkhead",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cell_One",
+          "type": "CellOne",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cell_Two",
+          "type": "CellTwo",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Bulkhead_Code",
+        "Radioactive_Slug",
+        "Cell_One",
+        "Cell_Two"
+      ],
+      "locked_ids": [
+        "Bulkhead"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Bulkhead_Code",
+      "target_queue": [
+        "Bulkhead_Code"
+      ],
+      "thought": "[A5|MISSION_START|664t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Bulkhead_Code'] (conf=0.53)",
+      "telemetry": {
+        "tokens_q1": 489,
+        "tokens_precond": 0,
+        "tokens_q2": 175,
+        "tokens_total": 664,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 13.9424,
+        "confidence_q2": 0.5271,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.0,
+        8.0
+      ],
+      "inventory": [
+        "BulkheadCode"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Bulkhead_Code (BulkheadCode) -> SUCCESS! Collected: BulkheadCode.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Bulkhead",
+          "clause": "BulkheadCode",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Radioactive_Slug",
+        "Cell_One",
+        "Cell_Two",
+        "Bulkhead"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Bulkhead",
+      "target_queue": [
+        "Bulkhead"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|196t] Obs='OBSERVATION: Interacted with Bulkhead_Code (BulkheadCode) -> SUCCESS! Collected: BulkheadCode.' -> INTERACT_TARGET:['Bulkhead'] (conf=0.55)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 42,
+        "tokens_q2": 154,
+        "tokens_total": 196,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 4.0935,
+        "confidence_q2": 0.5525,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        0.03,
+        3.02
+      ],
+      "inventory": [
+        "BulkheadCode"
+      ],
+      "completed_states": [
+        "Bulkhead activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Bulkhead (Bulkhead) -> SUCCESS! Bulkhead activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Radioactive_Slug",
+        "Cell_One",
+        "Cell_Two"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Cell_Two",
+      "target_queue": [
+        "Cell_Two"
+      ],
+      "thought": "[A5|INTERACTION_SUCCESS|128t] Obs='OBSERVATION: Interacted with Bulkhead (Bulkhead) -> SUCCESS! Bulkhead activated/opened.' -> INTERACT_TARGET:['Cell_Two'] (conf=0.16)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 128,
+        "tokens_total": 128,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 1.4161,
+        "confidence_q2": 0.1641,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -0.96,
+        3.01
+      ],
+      "inventory": [
+        "BulkheadCode"
+      ],
+      "completed_states": [
+        "Bulkhead activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Cell_Two.",
+      "q1_audit": [
+        {
+          "id": "Orbital_Uplink",
+          "type": "OrbitalUplink",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Power_Dock activated",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Orbital_Uplink",
+          "clause": "Coolant_Dock activated without RadioactiveSlug",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Radioactive_Slug",
+        "Cell_One",
+        "Cell_Two"
+      ],
+      "locked_ids": [
+        "Orbital_Uplink"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Radioactive_Slug",
+      "target_queue": [
+        "Radioactive_Slug"
+      ],
+      "thought": "[A5|NEW_ENTITY_SPOTTED|335t] Obs='OBSERVATION: Spotted new entity while navigating toward Cell_Two.' -> INTERACT_TARGET:['Radioactive_Slug'] (conf=0.18)",
+      "telemetry": {
+        "tokens_q1": 99,
+        "tokens_precond": 72,
+        "tokens_q2": 164,
+        "tokens_total": 335,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 6.6824,
+        "confidence_q2": 0.1844,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

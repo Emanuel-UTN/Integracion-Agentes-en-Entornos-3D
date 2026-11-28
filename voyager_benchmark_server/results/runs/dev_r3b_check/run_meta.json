@@ -1,0 +1,7 @@
+{
+  "run_id": "dev_r3b_check",
+  "phase": "dev",
+  "notes": "R3 final polish: A2 safe hazard rollback + A3 affordances + A6 inherits A3 Q1 & cached Base Precond",
+  "started_at": "2026-11-27T17:25:09",
+  "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_r3b_check"
+}

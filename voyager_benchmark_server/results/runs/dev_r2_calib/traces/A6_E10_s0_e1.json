@@ -1,0 +1,1214 @@
+{
+  "summary": {
+    "agent_id": "A6",
+    "scenario_id": "E10",
+    "seed": 0,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 0.5378,
+    "distance_traveled_m": 169.987,
+    "optimal_distance_m": 91.42,
+    "wall_time_s": 160.52,
+    "subgoals_completed": 8,
+    "subgoals_total": 8,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 17,
+    "llm_calls_total": 36,
+    "calls_q1": 10,
+    "calls_precond": 13,
+    "calls_q2": 13,
+    "tokens_total": 8169,
+    "tokens_q1": 2094,
+    "tokens_precond": 1600,
+    "tokens_q2": 4475,
+    "cognitive_latency_total_s": 145.3422,
+    "mean_q2_confidence": 0.2988,
+    "failed_interactions_count": 7,
+    "q1_misclassifications": 1,
+    "redundant_replans": 2,
+    "batches_used": 0,
+    "run_id": "dev_r2_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-27T15:07:31"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -10.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Live_Capacitor",
+          "type": "LiveCapacitor",
+          "predicted": "HAZARD_TRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Rusted_Gear",
+          "type": "Scrap",
+          "predicted": "HAZARD_TRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Security_Gate",
+          "type": "SecurityGate",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Gate_Pass",
+          "type": "GatePass",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Fuse_X",
+          "type": "FuseX",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Relay_Y",
+          "type": "RelayY",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Gate_Pass",
+        "Fuse_X",
+        "Relay_Y"
+      ],
+      "locked_ids": [
+        "Security_Gate"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Gate_Pass",
+      "target_queue": [
+        "Gate_Pass"
+      ],
+      "thought": "[A6|MISSION_START|1595t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Gate_Pass'] (conf=0.22)",
+      "telemetry": {
+        "tokens_q1": 1230,
+        "tokens_precond": 0,
+        "tokens_q2": 365,
+        "tokens_total": 1595,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 26.141,
+        "confidence_q2": 0.2206,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.96,
+        -9.0
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Gate_Pass (GatePass) -> SUCCESS! Collected: GatePass.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Security_Gate",
+          "clause": "GatePass",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Fuse_X",
+        "Relay_Y",
+        "Security_Gate"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Security_Gate",
+      "target_queue": [
+        "Security_Gate"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|353t] Obs='OBSERVATION: Interacted with Gate_Pass (GatePass) -> SUCCESS! Collected: GatePass.' -> INTERACT_TARGET:['Security_Gate'] (conf=0.19)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 43,
+        "tokens_q2": 310,
+        "tokens_total": 353,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 7.4116,
+        "confidence_q2": 0.1887,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        2.0,
+        -3.0
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Security_Gate (SecurityGate) -> SUCCESS! Security_Gate activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Power_Node",
+          "type": "PowerNode",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Master_Reactor",
+          "type": "MasterReactor",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Master_Reactor",
+          "clause": "LiveCapacitor",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Power_Node",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Thermal_Vat",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "FuseX",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "RelayY",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Fuse_X",
+        "Relay_Y",
+        "Master_Reactor",
+        "Power_Node"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Master_Reactor",
+      "target_queue": [
+        "Master_Reactor"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|1001t] Obs='OBSERVATION: Interacted with Security_Gate (SecurityGate) -> SUCCESS! Security_Gate activated/opened.' -> INTERACT_TARGET:['Master_Reactor'] (conf=0.27)",
+      "telemetry": {
+        "tokens_q1": 430,
+        "tokens_precond": 200,
+        "tokens_q2": 371,
+        "tokens_total": 1001,
+        "calls_q1": 2,
+        "calls_precond": 2,
+        "calls_q2": 1,
+        "latency_s": 22.2485,
+        "confidence_q2": 0.2696,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        1.01,
+        1.99
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Master_Reactor.",
+      "q1_audit": [
+        {
+          "id": "Thermal_Vat",
+          "type": "ThermalVat",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Power_Node",
+          "clause": "FuseX",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "RelayY",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "LiveCapacitor",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Power_Node",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Thermal_Vat",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Fuse_X",
+        "Relay_Y",
+        "Power_Node",
+        "Master_Reactor"
+      ],
+      "locked_ids": [
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Master_Reactor",
+      "target_queue": [
+        "Master_Reactor"
+      ],
+      "thought": "[A6|NEW_ENTITY_SPOTTED|706t] Obs='OBSERVATION: Spotted new entity while navigating toward Master_Reactor.' -> INTERACT_TARGET:['Master_Reactor'] (conf=0.27)",
+      "telemetry": {
+        "tokens_q1": 218,
+        "tokens_precond": 59,
+        "tokens_q2": 429,
+        "tokens_total": 706,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 12.0775,
+        "confidence_q2": 0.2742,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        1.0,
+        8.99
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Power_Node' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Power_Node",
+          "clause": "FuseX",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "RelayY",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Fuse_X",
+        "Relay_Y",
+        "Power_Node"
+      ],
+      "locked_ids": [
+        "Master_Reactor",
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Fuse_X",
+      "target_queue": [
+        "Fuse_X"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|414t] Obs='OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Power_Node' not yet activated/stored.' -> INTERACT_TARGET:['Fuse_X'] (conf=0.09)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 414,
+        "tokens_total": 414,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 7.1961,
+        "confidence_q2": 0.0883,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -8.98,
+        -5.99
+      ],
+      "inventory": [
+        "GatePass",
+        "FuseX"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Fuse_X (FuseX) -> SUCCESS! Collected: FuseX.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Master_Reactor",
+          "clause": "LiveCapacitor",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Power_Node",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Thermal_Vat",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "FuseX",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "RelayY",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Y",
+        "Master_Reactor",
+        "Power_Node"
+      ],
+      "locked_ids": [
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Master_Reactor",
+      "target_queue": [
+        "Master_Reactor"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|594t] Obs='OBSERVATION: Interacted with Fuse_X (FuseX) -> SUCCESS! Collected: FuseX.' -> INTERACT_TARGET:['Master_Reactor'] (conf=0.44)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 255,
+        "tokens_q2": 339,
+        "tokens_total": 594,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 1,
+        "latency_s": 10.1334,
+        "confidence_q2": 0.4377,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        -1.0,
+        8.93
+      ],
+      "inventory": [
+        "GatePass",
+        "FuseX"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Power_Node' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Power_Node",
+          "clause": "FuseX",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "RelayY",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Y",
+        "Power_Node"
+      ],
+      "locked_ids": [
+        "Master_Reactor",
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Power_Node",
+      "target_queue": [
+        "Power_Node"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|324t] Obs='OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Power_Node' not yet activated/stored.' -> INTERACT_TARGET:['Power_Node'] (conf=0.43)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 324,
+        "tokens_total": 324,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 5.1615,
+        "confidence_q2": 0.4334,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        -7.94,
+        9.0
+      ],
+      "inventory": [
+        "GatePass",
+        "FuseX"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Power_Node (PowerNode) -> FAILED! Missing required item 'RelayY'.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Y"
+      ],
+      "locked_ids": [
+        "Power_Node",
+        "Master_Reactor",
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_Y",
+      "target_queue": [
+        "Relay_Y"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|0t] Obs='OBSERVATION: Interaction with Power_Node (PowerNode) -> FAILED! Missing required item 'RelayY'.' -> INTERACT_TARGET:['Relay_Y'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0002,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -3.41,
+        2.48
+      ],
+      "inventory": [
+        "GatePass",
+        "FuseX"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Relay_Y.",
+      "q1_audit": [
+        {
+          "id": "Coolant_Flask",
+          "type": "CoolantFlask",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Y",
+        "Coolant_Flask"
+      ],
+      "locked_ids": [
+        "Power_Node",
+        "Master_Reactor",
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_Y",
+      "target_queue": [
+        "Relay_Y"
+      ],
+      "thought": "[A6|NEW_ENTITY_SPOTTED|582t] Obs='OBSERVATION: Spotted new entity while navigating toward Relay_Y.' -> INTERACT_TARGET:['Relay_Y'] (conf=0.13)",
+      "telemetry": {
+        "tokens_q1": 216,
+        "tokens_precond": 0,
+        "tokens_q2": 366,
+        "tokens_total": 582,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 9.4684,
+        "confidence_q2": 0.1277,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.0,
+        -2.0
+      ],
+      "inventory": [
+        "GatePass",
+        "FuseX",
+        "RelayY"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Relay_Y (RelayY) -> SUCCESS! Collected: RelayY.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Master_Reactor",
+          "clause": "LiveCapacitor",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Power_Node",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Thermal_Vat",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "FuseX",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "RelayY",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Coolant_Flask",
+        "Master_Reactor",
+        "Power_Node"
+      ],
+      "locked_ids": [
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Master_Reactor",
+      "target_queue": [
+        "Master_Reactor"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|634t] Obs='OBSERVATION: Interacted with Relay_Y (RelayY) -> SUCCESS! Collected: RelayY.' -> INTERACT_TARGET:['Master_Reactor'] (conf=0.41)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 273,
+        "tokens_q2": 361,
+        "tokens_total": 634,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 1,
+        "latency_s": 11.3989,
+        "confidence_q2": 0.4055,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        -1.0,
+        8.93
+      ],
+      "inventory": [
+        "GatePass",
+        "FuseX",
+        "RelayY"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Power_Node' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Power_Node",
+          "clause": "FuseX",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Power_Node",
+          "clause": "RelayY",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Coolant_Flask",
+        "Power_Node"
+      ],
+      "locked_ids": [
+        "Master_Reactor",
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Power_Node",
+      "target_queue": [
+        "Power_Node"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|345t] Obs='OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Power_Node' not yet activated/stored.' -> INTERACT_TARGET:['Power_Node'] (conf=0.37)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 345,
+        "tokens_total": 345,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 5.8513,
+        "confidence_q2": 0.3663,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -7.93,
+        9.0
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored",
+        "FuseX stored in Power_Node",
+        "RelayY stored in Power_Node",
+        "Power_Node activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Power_Node (PowerNode) -> SUCCESS! Stored FuseX, RelayY in Power_Node.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Master_Reactor",
+          "clause": "LiveCapacitor",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Power_Node",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Thermal_Vat",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Coolant_Flask",
+        "Master_Reactor",
+        "Thermal_Vat"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Master_Reactor",
+      "target_queue": [
+        "Master_Reactor"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|562t] Obs='OBSERVATION: Interacted with Power_Node (PowerNode) -> SUCCESS! Stored FuseX, RelayY in Power_Node.' -> INTERACT_TARGET:['Master_Reactor'] (conf=0.48)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 266,
+        "tokens_q2": 296,
+        "tokens_total": 562,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 1,
+        "latency_s": 10.5328,
+        "confidence_q2": 0.48,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        -2.0,
+        9.0
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored",
+        "FuseX stored in Power_Node",
+        "RelayY stored in Power_Node",
+        "Power_Node activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Thermal_Vat' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Coolant_Flask",
+        "Thermal_Vat"
+      ],
+      "locked_ids": [
+        "Master_Reactor"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Thermal_Vat",
+      "target_queue": [
+        "Thermal_Vat"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|308t] Obs='OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Thermal_Vat' not yet activated/stored.' -> INTERACT_TARGET:['Thermal_Vat'] (conf=0.57)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 308,
+        "tokens_total": 308,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 5.1621,
+        "confidence_q2": 0.5674,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL | Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        8.0,
+        9.0
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored",
+        "FuseX stored in Power_Node",
+        "RelayY stored in Power_Node",
+        "Power_Node activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Thermal_Vat (ThermalVat) -> FAILED! Missing required item 'CoolantFlask'.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Coolant_Flask"
+      ],
+      "locked_ids": [
+        "Master_Reactor",
+        "Thermal_Vat"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Coolant_Flask",
+      "target_queue": [
+        "Coolant_Flask"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|0t] Obs='OBSERVATION: Interaction with Thermal_Vat (ThermalVat) -> FAILED! Missing required item 'CoolantFlask'.' -> INTERACT_TARGET:['Coolant_Flask'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0001,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.98,
+        4.06
+      ],
+      "inventory": [
+        "GatePass",
+        "CoolantFlask"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored",
+        "FuseX stored in Power_Node",
+        "RelayY stored in Power_Node",
+        "Power_Node activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Coolant_Flask (CoolantFlask) -> SUCCESS! Collected: CoolantFlask.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Master_Reactor",
+          "clause": "LiveCapacitor",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Power_Node",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Thermal_Vat",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Master_Reactor",
+        "Thermal_Vat"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Master_Reactor",
+      "target_queue": [
+        "Master_Reactor"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|533t] Obs='OBSERVATION: Interacted with Coolant_Flask (CoolantFlask) -> SUCCESS! Collected: CoolantFlask.' -> INTERACT_TARGET:['Master_Reactor'] (conf=0.03)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 286,
+        "tokens_q2": 247,
+        "tokens_total": 533,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 1,
+        "latency_s": 8.6784,
+        "confidence_q2": 0.0253,
+        "applied_rule": "STAGE:COMPLETE_FINAL_GOAL",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        1.03,
+        8.98
+      ],
+      "inventory": [
+        "GatePass",
+        "CoolantFlask"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored",
+        "FuseX stored in Power_Node",
+        "RelayY stored in Power_Node",
+        "Power_Node activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Thermal_Vat' not yet activated/stored.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Thermal_Vat",
+          "clause": "CoolantFlask",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Thermal_Vat"
+      ],
+      "locked_ids": [
+        "Master_Reactor"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Thermal_Vat",
+      "target_queue": [
+        "Thermal_Vat"
+      ],
+      "thought": "[A6|INTERACTION_FAILED|0t] Obs='OBSERVATION: Interaction with Master_Reactor (MasterReactor) -> FAILED! Prerequisite 'Thermal_Vat' not yet activated/stored.' -> INTERACT_TARGET:['Thermal_Vat'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0001,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        8.0,
+        9.0
+      ],
+      "inventory": [
+        "GatePass"
+      ],
+      "completed_states": [
+        "Security_Gate activated and stored",
+        "FuseX stored in Power_Node",
+        "RelayY stored in Power_Node",
+        "Power_Node activated and stored",
+        "CoolantFlask stored in Thermal_Vat",
+        "Thermal_Vat activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Thermal_Vat (ThermalVat) -> SUCCESS! Stored CoolantFlask in Thermal_Vat.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Master_Reactor",
+          "clause": "LiveCapacitor",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Power_Node",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Master_Reactor",
+          "clause": "Thermal_Vat",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Master_Reactor"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Master_Reactor",
+      "target_queue": [
+        "Master_Reactor"
+      ],
+      "thought": "[A6|INTERACTION_SUCCESS|218t] Obs='OBSERVATION: Interacted with Thermal_Vat (ThermalVat) -> SUCCESS! Stored CoolantFlask in Thermal_Vat.' -> INTERACT_TARGET:['Master_Reactor'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 218,
+        "tokens_q2": 0,
+        "tokens_total": 218,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 3.8803,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

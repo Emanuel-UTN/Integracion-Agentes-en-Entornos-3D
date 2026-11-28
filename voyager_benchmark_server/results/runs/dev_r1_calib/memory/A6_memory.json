@@ -1,0 +1,67 @@
+{
+  "agent_id": "A6",
+  "principles": [
+    {
+      "id": "p_1",
+      "signature": "Q1_FALSE_SCRAP_PROTECTION",
+      "escalation_level": 0,
+      "category": "PERCEPTION_Q1",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "Only classify obvious rubble, broken junk, or trash as USELESS_SCRAP; treat containers, cores, tools, and machines as useful.",
+      "weight": 1.35,
+      "active": true,
+      "reinforcements": 1,
+      "regressions": 0,
+      "learned_from": "E10",
+      "updated_at": "2026-11-26T01:37:08"
+    }
+  ],
+  "episode_history": [
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8714,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T01:28:37"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8696,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T01:30:35"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8697,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T01:32:42"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8724,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T01:34:46"
+    },
+    {
+      "scenario_id": "E10",
+      "seed": 0,
+      "success": false,
+      "termination_reason": "TIMEOUT",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T01:37:08"
+    }
+  ]
+}

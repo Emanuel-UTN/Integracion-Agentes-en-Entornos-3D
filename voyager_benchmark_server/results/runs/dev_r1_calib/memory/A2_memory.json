@@ -1,0 +1,51 @@
+{
+  "agent_id": "A2",
+  "principles": [],
+  "episode_history": [
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8727,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T00:28:58"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8699,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T00:30:21"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8718,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T00:31:44"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.8718,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T00:33:07"
+    },
+    {
+      "scenario_id": "E10",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.9914,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-26T00:35:14"
+    }
+  ]
+}

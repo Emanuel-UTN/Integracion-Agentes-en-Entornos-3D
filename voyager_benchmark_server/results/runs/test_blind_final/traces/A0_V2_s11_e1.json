@@ -1,0 +1,213 @@
+{
+  "summary": {
+    "agent_id": "A0",
+    "scenario_id": "V2",
+    "seed": 11,
+    "episode_index": 1,
+    "success": false,
+    "termination_reason": "HAZARD_FAIL",
+    "spl": 0.0,
+    "distance_traveled_m": 15.748,
+    "optimal_distance_m": 30.81,
+    "wall_time_s": 36.374,
+    "subgoals_completed": 2,
+    "subgoals_total": 4,
+    "subgoals_completed_ratio": 0.5,
+    "cognitive_events_total": 3,
+    "llm_calls_total": 10,
+    "calls_q1": 6,
+    "calls_precond": 1,
+    "calls_q2": 3,
+    "tokens_total": 2257,
+    "tokens_q1": 1134,
+    "tokens_precond": 103,
+    "tokens_q2": 1020,
+    "cognitive_latency_total_s": 34.7878,
+    "mean_q2_confidence": 0.3863,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 2,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-27T21:22:53"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        7.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Neutralizer_Gel",
+          "type": "NeutralizerGel",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cracked_Petri",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Biohazard_Spore",
+          "type": "BiohazardSpore",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": false,
+          "cached": false
+        },
+        {
+          "id": "Bio_Barrier",
+          "type": "BioBarrier",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Catalyst_Ampoule",
+          "type": "CatalystAmpoule",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Neutralizer_Gel",
+        "Biohazard_Spore",
+        "Catalyst_Ampoule"
+      ],
+      "locked_ids": [
+        "Bio_Barrier"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Neutralizer_Gel",
+      "target_queue": [
+        "Neutralizer_Gel"
+      ],
+      "thought": "[A0|MISSION_START|1336t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Neutralizer_Gel'] (conf=0.15)",
+      "telemetry": {
+        "tokens_q1": 933,
+        "tokens_precond": 0,
+        "tokens_q2": 403,
+        "tokens_total": 1336,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 20.7828,
+        "confidence_q2": 0.155,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        5.95,
+        5.02
+      ],
+      "inventory": [
+        "NeutralizerGel"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Neutralizer_Gel (NeutralizerGel) -> SUCCESS! Collected: NeutralizerGel.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Bio_Barrier",
+          "clause": "NeutralizerGel",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Biohazard_Spore",
+        "Catalyst_Ampoule",
+        "Bio_Barrier"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Bio_Barrier",
+      "target_queue": [
+        "Bio_Barrier"
+      ],
+      "thought": "[A0|INTERACTION_SUCCESS|448t] Obs='OBSERVATION: Interacted with Neutralizer_Gel (NeutralizerGel) -> SUCCESS! Collected: NeutralizerGel.' -> INTERACT_TARGET:['Bio_Barrier'] (conf=0.87)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 103,
+        "tokens_q2": 345,
+        "tokens_total": 448,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 6.9783,
+        "confidence_q2": 0.8747,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        1.03,
+        1.03
+      ],
+      "inventory": [
+        "NeutralizerGel"
+      ],
+      "completed_states": [
+        "Bio_Barrier activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Bio_Barrier (BioBarrier) -> SUCCESS! Bio_Barrier activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Centrifuge_Unit",
+          "type": "CentrifugeUnit",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": false,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Biohazard_Spore",
+        "Catalyst_Ampoule"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Biohazard_Spore",
+      "target_queue": [
+        "Biohazard_Spore"
+      ],
+      "thought": "[A0|INTERACTION_SUCCESS|473t] Obs='OBSERVATION: Interacted with Bio_Barrier (BioBarrier) -> SUCCESS! Bio_Barrier activated/opened.' -> INTERACT_TARGET:['Biohazard_Spore'] (conf=0.13)",
+      "telemetry": {
+        "tokens_q1": 201,
+        "tokens_precond": 0,
+        "tokens_q2": 272,
+        "tokens_total": 473,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 7.0267,
+        "confidence_q2": 0.1291,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

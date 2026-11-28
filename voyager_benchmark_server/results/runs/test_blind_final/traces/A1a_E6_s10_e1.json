@@ -1,0 +1,448 @@
+{
+  "summary": {
+    "agent_id": "A1a",
+    "scenario_id": "E6",
+    "seed": 10,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 1.0,
+    "distance_traveled_m": 57.238,
+    "optimal_distance_m": 57.31,
+    "wall_time_s": 37.713,
+    "subgoals_completed": 6,
+    "subgoals_total": 6,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 8,
+    "llm_calls_total": 11,
+    "calls_q1": 6,
+    "calls_precond": 5,
+    "calls_q2": 0,
+    "tokens_total": 1907,
+    "tokens_q1": 1068,
+    "tokens_precond": 839,
+    "tokens_q2": 0,
+    "cognitive_latency_total_s": 32.403,
+    "mean_q2_confidence": 1.0,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "test_blind_final",
+    "phase": "validation_blind",
+    "timestamp": "2026-11-27T22:00:27"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        -9.0,
+        8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Pass_Alpha",
+          "type": "AlphaKeycard",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Old_Crate",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Door_Sector1",
+          "type": "SecurityDoor",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Pass_Alpha"
+      ],
+      "locked_ids": [
+        "Door_Sector1"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Pass_Alpha",
+      "target_queue": [
+        "Pass_Alpha"
+      ],
+      "thought": "[A1a|MISSION_START|527t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Pass_Alpha'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 527,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 527,
+        "calls_q1": 3,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 9.2249,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -3.0,
+        8.0
+      ],
+      "inventory": [
+        "AlphaKeycard"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Pass_Alpha (AlphaKeycard) -> SUCCESS! Collected: AlphaKeycard.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Door_Sector1",
+          "clause": "AlphaKeycard",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Door_Sector1"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Door_Sector1",
+      "target_queue": [
+        "Door_Sector1"
+      ],
+      "thought": "[A1a|INTERACTION_SUCCESS|103t] Obs='OBSERVATION: Interacted with Pass_Alpha (AlphaKeycard) -> SUCCESS! Collected: AlphaKeycard.' -> INTERACT_TARGET:['Door_Sector1'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 103,
+        "tokens_q2": 0,
+        "tokens_total": 103,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.114,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.93,
+        4.02
+      ],
+      "inventory": [
+        "AlphaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Door_Sector1 (SecurityDoor) -> SUCCESS! Door_Sector1 activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [],
+      "locked_ids": [],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A1a|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Door_Sector1 (SecurityDoor) -> SUCCESS! Door_Sector1 activated/opened.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        6.94,
+        1.01
+      ],
+      "inventory": [
+        "AlphaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while exploring.",
+      "q1_audit": [
+        {
+          "id": "Pass_Beta",
+          "type": "BetaKeycard",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Door_Sector2",
+          "type": "SecurityDoor",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": true
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Door_Sector2",
+          "clause": "BetaKeycard",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Pass_Beta"
+      ],
+      "locked_ids": [
+        "Door_Sector2"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Pass_Beta",
+      "target_queue": [
+        "Pass_Beta"
+      ],
+      "thought": "[A1a|NEW_ENTITY_SPOTTED|326t] Obs='OBSERVATION: Spotted new entity while exploring.' -> INTERACT_TARGET:['Pass_Beta'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 183,
+        "tokens_precond": 143,
+        "tokens_q2": 0,
+        "tokens_total": 326,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 5.6071,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        2.0,
+        0.0
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Pass_Beta (BetaKeycard) -> SUCCESS! Collected: BetaKeycard.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Door_Sector2",
+          "clause": "BetaKeycard",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Door_Sector2"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Door_Sector2",
+      "target_queue": [
+        "Door_Sector2"
+      ],
+      "thought": "[A1a|INTERACTION_SUCCESS|167t] Obs='OBSERVATION: Interacted with Pass_Beta (BetaKeycard) -> SUCCESS! Collected: BetaKeycard.' -> INTERACT_TARGET:['Door_Sector2'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 167,
+        "tokens_q2": 0,
+        "tokens_total": 167,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.7897,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -7.95,
+        -2.99
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored",
+        "Door_Sector2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Door_Sector2 (SecurityDoor) -> SUCCESS! Door_Sector2 activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [],
+      "locked_ids": [],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A1a|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Door_Sector2 (SecurityDoor) -> SUCCESS! Door_Sector2 activated/opened.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -6.99,
+        -6.0
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored",
+        "Door_Sector2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while exploring.",
+      "q1_audit": [
+        {
+          "id": "Data_Core",
+          "type": "DataCore",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Relay_Tower",
+          "type": "RelayTower",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Relay_Tower",
+          "clause": "DataCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Data_Core"
+      ],
+      "locked_ids": [
+        "Relay_Tower"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Data_Core",
+      "target_queue": [
+        "Data_Core"
+      ],
+      "thought": "[A1a|NEW_ENTITY_SPOTTED|562t] Obs='OBSERVATION: Spotted new entity while exploring.' -> INTERACT_TARGET:['Data_Core'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 358,
+        "tokens_precond": 204,
+        "tokens_q2": 0,
+        "tokens_total": 562,
+        "calls_q1": 2,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 9.1895,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -2.08,
+        -6.98
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard",
+        "DataCore"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored",
+        "Door_Sector2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Data_Core (DataCore) -> SUCCESS! Collected: DataCore.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Relay_Tower",
+          "clause": "DataCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Tower"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_Tower",
+      "target_queue": [
+        "Relay_Tower"
+      ],
+      "thought": "[A1a|INTERACTION_SUCCESS|222t] Obs='OBSERVATION: Interacted with Data_Core (DataCore) -> SUCCESS! Collected: DataCore.' -> INTERACT_TARGET:['Relay_Tower'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 222,
+        "tokens_q2": 0,
+        "tokens_total": 222,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 3.4778,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}
