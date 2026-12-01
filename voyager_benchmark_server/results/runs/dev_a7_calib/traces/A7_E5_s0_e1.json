@@ -1,0 +1,260 @@
+{
+  "summary": {
+    "agent_id": "A7",
+    "scenario_id": "E5",
+    "seed": 0,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 1.0,
+    "distance_traveled_m": 31.746,
+    "optimal_distance_m": 32.77,
+    "wall_time_s": 55.038,
+    "subgoals_completed": 4,
+    "subgoals_total": 4,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 4,
+    "llm_calls_total": 10,
+    "calls_q1": 5,
+    "calls_precond": 3,
+    "calls_q2": 2,
+    "tokens_total": 2507,
+    "tokens_q1": 1391,
+    "tokens_precond": 464,
+    "tokens_q2": 652,
+    "cognitive_latency_total_s": 51.9875,
+    "mean_q2_confidence": 0.5743,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_a7_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-30T14:16:27"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -7.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Corrosive_Conduit",
+          "type": "CorrosiveConduit",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Rusted_Plate",
+          "type": "ScrapMetal",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cryo_Canister",
+          "type": "CryoCanister",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Polymer_Seal",
+          "type": "PolymerSeal",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Cryo_Canister",
+        "Polymer_Seal"
+      ],
+      "locked_ids": [
+        "Corrosive_Conduit"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Polymer_Seal",
+      "target_queue": [
+        "Polymer_Seal"
+      ],
+      "thought": "[A7|MISSION_START|1429t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Polymer_Seal'] (conf=0.51)",
+      "telemetry": {
+        "tokens_q1": 1108,
+        "tokens_precond": 0,
+        "tokens_q2": 321,
+        "tokens_total": 1429,
+        "calls_q1": 4,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 30.3697,
+        "confidence_q2": 0.5055,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -6.95,
+        -5.01
+      ],
+      "inventory": [
+        "PolymerSeal"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Polymer_Seal (PolymerSeal) -> SUCCESS! Collected: PolymerSeal.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Corrosive_Conduit",
+          "clause": "PolymerSeal",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Cryo_Canister",
+        "Corrosive_Conduit"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Corrosive_Conduit",
+      "target_queue": [
+        "Corrosive_Conduit"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|447t] Obs='OBSERVATION: Interacted with Polymer_Seal (PolymerSeal) -> SUCCESS! Collected: PolymerSeal.' -> INTERACT_TARGET:['Corrosive_Conduit'] (conf=0.64)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 116,
+        "tokens_q2": 331,
+        "tokens_total": 447,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 8.4292,
+        "confidence_q2": 0.6432,
+        "applied_rule": "Among ready targets of equal causal priority, choose the closest option or nearby batch to minimize travel distance.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -0.05,
+        -1.03
+      ],
+      "inventory": [
+        "PolymerSeal"
+      ],
+      "completed_states": [
+        "Corrosive_Conduit activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Corrosive_Conduit (CorrosiveConduit) -> SUCCESS! Corrosive_Conduit activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Thermal_Core",
+          "type": "ThermalCore",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Thermal_Core",
+          "clause": "CryoCanister",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Cryo_Canister"
+      ],
+      "locked_ids": [
+        "Thermal_Core"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Cryo_Canister",
+      "target_queue": [
+        "Cryo_Canister"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|442t] Obs='OBSERVATION: Interacted with Corrosive_Conduit (CorrosiveConduit) -> SUCCESS! Corrosive_Conduit activated/opened.' -> INTERACT_TARGET:['Cryo_Canister'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 283,
+        "tokens_precond": 159,
+        "tokens_q2": 0,
+        "tokens_total": 442,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 9.3575,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        6.0,
+        -2.0
+      ],
+      "inventory": [
+        "PolymerSeal",
+        "CryoCanister"
+      ],
+      "completed_states": [
+        "Corrosive_Conduit activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Cryo_Canister (CryoCanister) -> SUCCESS! Collected: CryoCanister.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Thermal_Core",
+          "clause": "CryoCanister",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Thermal_Core"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Thermal_Core",
+      "target_queue": [
+        "Thermal_Core"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|189t] Obs='OBSERVATION: Interacted with Cryo_Canister (CryoCanister) -> SUCCESS! Collected: CryoCanister.' -> INTERACT_TARGET:['Thermal_Core'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 189,
+        "tokens_q2": 0,
+        "tokens_total": 189,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 3.8311,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "agent_id": "A7_Lite",
+  "principles": [
+    {
+      "id": "p_1",
+      "signature": "Q2_CAUSAL_ORDER_FIRST",
+      "escalation_level": 1,
+      "category": "STRATEGY_Q2",
+      "context_tag": "HAS_LOCKED_GOALS",
+      "priority_tier": 1,
+      "rule_text": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+      "weight": 1.1,
+      "active": true,
+      "reinforcements": 3,
+      "regressions": 1,
+      "learned_from": "E9",
+      "updated_at": "2026-11-30T16:06:59"
+    },
+    {
+      "id": "p_2",
+      "signature": "Q2_SPATIAL_EFFICIENCY",
+      "escalation_level": 0,
+      "category": "STRATEGY_Q2",
+      "context_tag": "MULTI_TARGET",
+      "priority_tier": 2,
+      "rule_text": "Among ready targets of equal causal priority, choose the closest option or nearby batch to minimize travel distance.",
+      "weight": 1.3,
+      "active": true,
+      "reinforcements": 2,
+      "regressions": 0,
+      "learned_from": "E9",
+      "updated_at": "2026-11-30T16:05:17"
+    },
+    {
+      "id": "p_3",
+      "signature": "Q1_FALSE_SCRAP_PROTECTION",
+      "escalation_level": 0,
+      "category": "PERCEPTION_Q1",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "Only classify obvious rubble, broken junk, or trash as USELESS_SCRAP; treat containers, cores, tools, and machines as useful.",
+      "weight": 1.35,
+      "active": true,
+      "reinforcements": 1,
+      "regressions": 0,
+      "learned_from": "E10",
+      "updated_at": "2026-11-30T16:10:58"
+    },
+    {
+      "id": "p_4",
+      "signature": "Q2_PREMATURE_EXPLORE",
+      "escalation_level": 0,
+      "category": "STRATEGY_Q2",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+      "weight": 1.25,
+      "active": true,
+      "reinforcements": 1,
+      "regressions": 0,
+      "learned_from": "E10",
+      "updated_at": "2026-11-30T16:10:58"
+    }
+  ],
+  "episode_history": [
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.4831,
+      "failed_interactions": 3,
+      "timestamp": "2026-11-30T16:05:17"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.4939,
+      "failed_interactions": 4,
+      "timestamp": "2026-11-30T16:06:59"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.4928,
+      "failed_interactions": 4,
+      "timestamp": "2026-11-30T16:08:40"
+    },
+    {
+      "scenario_id": "E9",
+      "seed": 0,
+      "success": true,
+      "termination_reason": "COMPLETED",
+      "spl": 0.4923,
+      "failed_interactions": 4,
+      "timestamp": "2026-11-30T16:10:21"
+    },
+    {
+      "scenario_id": "E10",
+      "seed": 0,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-11-30T16:10:58"
+    }
+  ]
+}

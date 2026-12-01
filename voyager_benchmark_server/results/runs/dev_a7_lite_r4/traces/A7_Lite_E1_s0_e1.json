@@ -1,0 +1,386 @@
+{
+  "summary": {
+    "agent_id": "A7_Lite",
+    "scenario_id": "E1",
+    "seed": 0,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 0.948,
+    "distance_traveled_m": 40.211,
+    "optimal_distance_m": 38.12,
+    "wall_time_s": 34.84,
+    "subgoals_completed": 4,
+    "subgoals_total": 4,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 6,
+    "llm_calls_total": 10,
+    "calls_q1": 6,
+    "calls_precond": 2,
+    "calls_q2": 2,
+    "tokens_total": 1547,
+    "tokens_q1": 941,
+    "tokens_precond": 274,
+    "tokens_q2": 332,
+    "cognitive_latency_total_s": 30.9667,
+    "mean_q2_confidence": 0.3931,
+    "failed_interactions_count": 1,
+    "q1_misclassifications": 0,
+    "redundant_replans": 2,
+    "batches_used": 1,
+    "run_id": "dev_a7_lite_r4",
+    "phase": "dev",
+    "timestamp": "2026-11-30T16:36:43"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -6.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Fusion_Reactor",
+          "type": "Reactor",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Rusted_Debris_01",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Junk_Pipe_02",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Battery_01",
+          "type": "Battery",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Battery_01"
+      ],
+      "locked_ids": [
+        "Fusion_Reactor"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Battery_01",
+      "target_queue": [
+        "Battery_01"
+      ],
+      "thought": "[A7_Lite|MISSION_START|625t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Battery_01'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 625,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 625,
+        "calls_q1": 4,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 13.435,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -1.13,
+        -5.86
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Battery_01.",
+      "q1_audit": [
+        {
+          "id": "Fuse_01",
+          "type": "Fuse",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Battery_01",
+        "Fuse_01"
+      ],
+      "locked_ids": [
+        "Fusion_Reactor"
+      ],
+      "directive": "INTERACT_BATCH",
+      "target_id": "Battery_01",
+      "target_queue": [
+        "Battery_01",
+        "Fuse_01"
+      ],
+      "thought": "[A7_Lite|NEW_ENTITY_SPOTTED|359t] Obs='OBSERVATION: Spotted new entity while navigating toward Battery_01.' -> INTERACT_BATCH:['Battery_01', 'Fuse_01'] (conf=0.16)",
+      "telemetry": {
+        "tokens_q1": 158,
+        "tokens_precond": 0,
+        "tokens_q2": 201,
+        "tokens_total": 359,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 6.3621,
+        "confidence_q2": 0.1615,
+        "applied_rule": "NONE",
+        "used_batch": true
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -9.0,
+        -1.02
+      ],
+      "inventory": [
+        "Battery",
+        "Fuse"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Fuse_01 (Fuse) -> SUCCESS! Collected: Fuse.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Fuse",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Fusion_Reactor"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Fusion_Reactor",
+      "target_queue": [
+        "Fusion_Reactor"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|133t] Obs='OBSERVATION: Interacted with Fuse_01 (Fuse) -> SUCCESS! Collected: Fuse.' -> INTERACT_TARGET:['Fusion_Reactor'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 133,
+        "tokens_q2": 0,
+        "tokens_total": 133,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.7868,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -5.35,
+        2.65
+      ],
+      "inventory": [
+        "Battery",
+        "Fuse"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Fusion_Reactor.",
+      "q1_audit": [
+        {
+          "id": "Circuit_01",
+          "type": "Circuit",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Fuse",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Circuit_01",
+        "Fusion_Reactor"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Fusion_Reactor",
+      "target_queue": [
+        "Fusion_Reactor"
+      ],
+      "thought": "[A7_Lite|NEW_ENTITY_SPOTTED|289t] Obs='OBSERVATION: Spotted new entity while navigating toward Fusion_Reactor.' -> INTERACT_TARGET:['Fusion_Reactor'] (conf=0.62)",
+      "telemetry": {
+        "tokens_q1": 158,
+        "tokens_precond": 0,
+        "tokens_q2": 131,
+        "tokens_total": 289,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 5.4649,
+        "confidence_q2": 0.6247,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        -1.0,
+        5.0
+      ],
+      "inventory": [
+        "Battery",
+        "Fuse"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interaction with Fusion_Reactor (Reactor) -> FAILED! Missing required item 'Circuit'.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Circuit_01"
+      ],
+      "locked_ids": [
+        "Fusion_Reactor"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Circuit_01",
+      "target_queue": [
+        "Circuit_01"
+      ],
+      "thought": "[A7_Lite|INTERACTION_FAILED|0t] Obs='OBSERVATION: Interaction with Fusion_Reactor (Reactor) -> FAILED! Missing required item 'Circuit'.' -> INTERACT_TARGET:['Circuit_01'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.0,
+        5.0
+      ],
+      "inventory": [
+        "Battery",
+        "Fuse",
+        "Circuit"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Circuit_01 (Circuit) -> SUCCESS! Collected: Circuit.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Battery",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Fuse",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Fusion_Reactor",
+          "clause": "Circuit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Fusion_Reactor"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Fusion_Reactor",
+      "target_queue": [
+        "Fusion_Reactor"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|141t] Obs='OBSERVATION: Interacted with Circuit_01 (Circuit) -> SUCCESS! Collected: Circuit.' -> INTERACT_TARGET:['Fusion_Reactor'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 141,
+        "tokens_q2": 0,
+        "tokens_total": 141,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.9179,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

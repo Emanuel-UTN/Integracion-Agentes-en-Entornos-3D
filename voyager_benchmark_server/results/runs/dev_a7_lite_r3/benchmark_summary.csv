@@ -1,0 +1,14 @@
+timestamp,run_id,phase,agent_id,scenario_id,seed,episode_index,success,termination_reason,spl,distance_traveled_m,optimal_distance_m,wall_time_s,subgoals_completed,subgoals_total,subgoals_completed_ratio,cognitive_events_total,llm_calls_total,calls_q1,calls_precond,calls_q2,tokens_total,tokens_q1,tokens_precond,tokens_q2,cognitive_latency_total_s,mean_q2_confidence,failed_interactions_count,q1_misclassifications,redundant_replans,batches_used
+2026-11-30T15:58:24,dev_a7_lite_r3,dev,A7_Lite,E1,0,1,False,STALLED,0.0,33.447,38.12,38.118,3,4,0.75,7,9,6,2,1,1396,941,254,201,30.4468,0.1628,0,0,1,1
+2026-11-30T15:59:23,dev_a7_lite_r3,dev,A7_Lite,E2,0,1,False,STALLED,0.0,71.474,82.49,57.834,4,7,0.5714,9,17,7,6,4,2561,1098,621,842,51.2943,0.2198,0,0,2,0
+2026-11-30T16:00:18,dev_a7_lite_r3,dev,A7_Lite,E3,0,1,False,STALLED,0.0,57.836,68.74,54.984,3,6,0.5,7,13,6,3,4,2545,953,641,951,49.3998,0.245,2,0,0,0
+2026-11-30T16:00:38,dev_a7_lite_r3,dev,A7_Lite,E4,0,1,False,STALLED,0.0,9.582,18.2,20.072,1,2,0.5,3,6,5,1,0,917,817,100,0,19.0256,1.0,0,0,0,0
+2026-11-30T16:01:14,dev_a7_lite_r3,dev,A7_Lite,E5,0,1,True,COMPLETED,1.0,31.774,32.77,35.301,4,4,1.0,4,11,5,3,3,1535,835,188,512,32.2749,0.5016,0,0,0,0
+2026-11-30T16:01:39,dev_a7_lite_r3,dev,A7_Lite,E6,0,1,False,STALLED,0.0,37.706,57.31,24.881,3,6,0.5,7,8,5,3,0,980,807,173,0,21.2054,1.0,0,0,0,0
+2026-11-30T16:02:09,dev_a7_lite_r3,dev,A7_Lite,E7,0,1,True,COMPLETED,0.678,72.423,49.1,30.259,4,4,1.0,5,8,4,3,1,1178,652,355,171,23.6932,0.7473,1,0,0,0
+2026-11-30T16:03:35,dev_a7_lite_r3,dev,A7_Lite,E8,0,1,False,STALLED,0.0,65.193,61.94,85.154,5,6,0.8333,11,21,8,6,7,4193,1300,1133,1760,79.0697,0.3077,2,0,1,1
+2026-11-30T16:05:17,dev_a7_lite_r3,dev,A7_Lite,E9,0,1,True,COMPLETED,0.4831,137.243,66.3,101.898,7,7,1.0,12,26,9,7,10,4461,1436,1171,1854,89.4028,0.3333,3,0,0,0
+2026-11-30T16:06:59,dev_a7_lite_r3,dev,A7_Lite,E9,0,2,True,COMPLETED,0.4939,134.229,66.3,101.621,7,7,1.0,13,26,9,7,10,4631,1436,1171,2024,89.1528,0.2954,4,0,0,0
+2026-11-30T16:08:40,dev_a7_lite_r3,dev,A7_Lite,E9,0,3,True,COMPLETED,0.4928,134.53,66.3,101.471,7,7,1.0,13,26,9,7,10,4671,1436,1171,2064,88.9881,0.2918,4,0,0,0
+2026-11-30T16:10:21,dev_a7_lite_r3,dev,A7_Lite,E9,0,4,True,COMPLETED,0.4923,134.66,66.3,100.802,7,7,1.0,13,26,9,7,10,4671,1436,1171,2064,88.2504,0.2972,4,0,0,0
+2026-11-30T16:10:58,dev_a7_lite_r3,dev,A7_Lite,E10,0,1,False,STALLED,0.0,30.865,91.42,36.352,3,8,0.375,4,10,6,2,2,1530,957,100,473,33.1384,0.2528,0,0,0,1

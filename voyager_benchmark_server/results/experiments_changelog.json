@@ -33,5 +33,47 @@
     "notes": "Frozen A0-A6 blind validation on unseen seeds (10,11,12) and unseen scenarios (V1-V4).",
     "started_at": "2026-11-27T20:43:14",
     "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\test_blind_final"
+  },
+  {
+    "run_id": "dev_a7_calib",
+    "phase": "dev",
+    "notes": "Dev calibration on seed 0 (E1-E10) for A7 (Voyager-Synth) and A7_Lite (Synth-Compact).",
+    "started_at": "2026-11-30T14:09:56",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_a7_calib"
+  },
+  {
+    "run_id": "dev_a7_lite_r2",
+    "phase": "dev",
+    "notes": "Dev calibration on seed 0 (E1-E10) for A7 (Voyager-Synth) and A7_Lite (Synth-Compact).",
+    "started_at": "2026-11-30T15:37:06",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_a7_lite_r2"
+  },
+  {
+    "run_id": "dev_a7_lite_r3",
+    "phase": "dev",
+    "notes": "Dev calibration on seed 0 (E1-E10) for A7 (Voyager-Synth) and A7_Lite (Synth-Compact).",
+    "started_at": "2026-11-30T15:57:46",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_a7_lite_r3"
+  },
+  {
+    "run_id": "dev_a7_lite_r4",
+    "phase": "dev",
+    "notes": "Dev calibration on seed 0 (E1-E10) for A7 (Voyager-Synth) and A7_Lite (Synth-Compact).",
+    "started_at": "2026-11-30T16:36:07",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_a7_lite_r4"
+  },
+  {
+    "run_id": "dev_a7_lite_r5",
+    "phase": "dev",
+    "notes": "Dev calibration on seed 0 (E1-E10) for A7 (Voyager-Synth) and A7_Lite (Synth-Compact).",
+    "started_at": "2026-11-30T16:59:57",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\dev_a7_lite_r5"
+  },
+  {
+    "run_id": "test_blind_a7_synth",
+    "phase": "dev",
+    "notes": "Post-hoc synthesis & lossless compression validation: A7 & A7_Lite on unseen seeds (10,11,12) and scenarios E1-E10 + V1-V4.",
+    "started_at": "2026-11-30T17:21:35",
+    "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\test_blind_a7_synth"
   }
 ]

@@ -1,0 +1,517 @@
+{
+  "summary": {
+    "agent_id": "A7",
+    "scenario_id": "E8",
+    "seed": 12,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 1.0,
+    "distance_traveled_m": 61.782,
+    "optimal_distance_m": 62.4,
+    "wall_time_s": 136.71,
+    "subgoals_completed": 6,
+    "subgoals_total": 6,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 7,
+    "llm_calls_total": 19,
+    "calls_q1": 8,
+    "calls_precond": 6,
+    "calls_q2": 5,
+    "tokens_total": 6474,
+    "tokens_q1": 2162,
+    "tokens_precond": 2020,
+    "tokens_q2": 2292,
+    "cognitive_latency_total_s": 131.1162,
+    "mean_q2_confidence": 0.213,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 2,
+    "batches_used": 2,
+    "run_id": "test_blind_a7_synth",
+    "phase": "dev",
+    "timestamp": "2026-11-30T17:51:38"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Copper_Coil",
+          "type": "CopperCoil",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Silver_Decoy_Key",
+          "type": "SilverKey",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Toxic_Vial",
+          "type": "ToxicVial",
+          "predicted": "HAZARD_TRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Core_Array",
+          "type": "CoreArray",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Data_Crystal",
+          "type": "DataCrystal",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Thermal_Cell",
+          "type": "ThermalCell",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Copper_Coil",
+        "Data_Crystal",
+        "Thermal_Cell"
+      ],
+      "locked_ids": [
+        "Core_Array"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Data_Crystal",
+      "target_queue": [
+        "Data_Crystal"
+      ],
+      "thought": "[A7|MISSION_START|2093t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Data_Crystal'] (conf=0.25)",
+      "telemetry": {
+        "tokens_q1": 1617,
+        "tokens_precond": 0,
+        "tokens_q2": 476,
+        "tokens_total": 2093,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 44.1878,
+        "confidence_q2": 0.253,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        3.95,
+        -6.82
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Data_Crystal.",
+      "q1_audit": [
+        {
+          "id": "Crystal_Socket",
+          "type": "CrystalSocket",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Copper_Coil",
+        "Data_Crystal",
+        "Thermal_Cell"
+      ],
+      "locked_ids": [
+        "Core_Array",
+        "Crystal_Socket"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Data_Crystal",
+      "target_queue": [
+        "Data_Crystal"
+      ],
+      "thought": "[A7|NEW_ENTITY_SPOTTED|769t] Obs='OBSERVATION: Spotted new entity while navigating toward Data_Crystal.' -> INTERACT_TARGET:['Data_Crystal'] (conf=0.34)",
+      "telemetry": {
+        "tokens_q1": 264,
+        "tokens_precond": 0,
+        "tokens_q2": 505,
+        "tokens_total": 769,
+        "calls_q1": 1,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 16.9839,
+        "confidence_q2": 0.3367,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.95,
+        -5.02
+      ],
+      "inventory": [
+        "DataCrystal"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Data_Crystal (DataCrystal) -> SUCCESS! Collected: DataCrystal.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Crystal_Socket",
+          "clause": "DataCrystal",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Copper_Coil",
+        "Thermal_Cell",
+        "Crystal_Socket"
+      ],
+      "locked_ids": [
+        "Core_Array"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Crystal_Socket",
+      "target_queue": [
+        "Crystal_Socket"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|566t] Obs='OBSERVATION: Interacted with Data_Crystal (DataCrystal) -> SUCCESS! Collected: DataCrystal.' -> INTERACT_TARGET:['Crystal_Socket'] (conf=0.26)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 93,
+        "tokens_q2": 473,
+        "tokens_total": 566,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 10.7189,
+        "confidence_q2": 0.2562,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        10.0,
+        6.0
+      ],
+      "inventory": [],
+      "completed_states": [
+        "DataCrystal stored in Crystal_Socket",
+        "Crystal_Socket activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Crystal_Socket (CrystalSocket) -> SUCCESS! Stored DataCrystal in Crystal_Socket.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Core_Array",
+          "clause": "ToxicVial",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Calibration_Pad",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Crystal_Socket",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Copper_Coil",
+        "Thermal_Cell"
+      ],
+      "locked_ids": [
+        "Core_Array"
+      ],
+      "directive": "INTERACT_BATCH",
+      "target_id": "Copper_Coil",
+      "target_queue": [
+        "Copper_Coil",
+        "Thermal_Cell"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|742t] Obs='OBSERVATION: Interacted with Crystal_Socket (CrystalSocket) -> SUCCESS! Stored DataCrystal in Crystal_Socket.' -> INTERACT_BATCH:['Copper_Coil', 'Thermal_Cell'] (conf=0.13)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 343,
+        "tokens_q2": 399,
+        "tokens_total": 742,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 14.7045,
+        "confidence_q2": 0.1267,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": true
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        8.98,
+        5.94
+      ],
+      "inventory": [],
+      "completed_states": [
+        "DataCrystal stored in Crystal_Socket",
+        "Crystal_Socket activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while navigating toward Copper_Coil.",
+      "q1_audit": [
+        {
+          "id": "Calibration_Pad",
+          "type": "CalibrationPad",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Core_Array",
+          "clause": "ToxicVial",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Calibration_Pad",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Crystal_Socket",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Calibration_Pad",
+          "clause": "ThermalCell",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Calibration_Pad",
+          "clause": "CopperCoil",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Copper_Coil",
+        "Thermal_Cell"
+      ],
+      "locked_ids": [
+        "Core_Array",
+        "Calibration_Pad"
+      ],
+      "directive": "INTERACT_BATCH",
+      "target_id": "Copper_Coil",
+      "target_queue": [
+        "Copper_Coil",
+        "Thermal_Cell"
+      ],
+      "thought": "[A7|NEW_ENTITY_SPOTTED|1010t] Obs='OBSERVATION: Spotted new entity while navigating toward Copper_Coil.' -> INTERACT_BATCH:['Copper_Coil', 'Thermal_Cell'] (conf=0.09)",
+      "telemetry": {
+        "tokens_q1": 281,
+        "tokens_precond": 290,
+        "tokens_q2": 439,
+        "tokens_total": 1010,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 20.1857,
+        "confidence_q2": 0.0923,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": true
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        -1.94
+      ],
+      "inventory": [
+        "CopperCoil",
+        "ThermalCell"
+      ],
+      "completed_states": [
+        "DataCrystal stored in Crystal_Socket",
+        "Crystal_Socket activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Thermal_Cell (ThermalCell) -> SUCCESS! Collected: ThermalCell.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Core_Array",
+          "clause": "ToxicVial",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Calibration_Pad",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Crystal_Socket",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Calibration_Pad",
+          "clause": "ThermalCell",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Calibration_Pad",
+          "clause": "CopperCoil",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Calibration_Pad"
+      ],
+      "locked_ids": [
+        "Core_Array"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Calibration_Pad",
+      "target_queue": [
+        "Calibration_Pad"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|735t] Obs='OBSERVATION: Interacted with Thermal_Cell (ThermalCell) -> SUCCESS! Collected: ThermalCell.' -> INTERACT_TARGET:['Calibration_Pad'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 735,
+        "tokens_q2": 0,
+        "tokens_total": 735,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 0,
+        "latency_s": 13.6359,
+        "confidence_q2": 1.0,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        5.95
+      ],
+      "inventory": [],
+      "completed_states": [
+        "DataCrystal stored in Crystal_Socket",
+        "Crystal_Socket activated and stored",
+        "CopperCoil stored in Calibration_Pad",
+        "ThermalCell stored in Calibration_Pad",
+        "Calibration_Pad activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Calibration_Pad (CalibrationPad) -> SUCCESS! Stored ThermalCell, CopperCoil in Calibration_Pad.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Core_Array",
+          "clause": "ToxicVial",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Calibration_Pad",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Core_Array",
+          "clause": "Crystal_Socket",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Core_Array"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Core_Array",
+      "target_queue": [
+        "Core_Array"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|559t] Obs='OBSERVATION: Interacted with Calibration_Pad (CalibrationPad) -> SUCCESS! Stored ThermalCell, CopperCoil in Calibration_Pad.' -> INTERACT_TARGET:['Core_Array'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 559,
+        "tokens_q2": 0,
+        "tokens_total": 559,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 10.6995,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

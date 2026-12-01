@@ -1,0 +1,464 @@
+{
+  "summary": {
+    "agent_id": "A7_Lite",
+    "scenario_id": "E3",
+    "seed": 0,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 0.8371,
+    "distance_traveled_m": 82.121,
+    "optimal_distance_m": 68.74,
+    "wall_time_s": 61.507,
+    "subgoals_completed": 6,
+    "subgoals_total": 6,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 6,
+    "llm_calls_total": 16,
+    "calls_q1": 6,
+    "calls_precond": 7,
+    "calls_q2": 3,
+    "tokens_total": 2723,
+    "tokens_q1": 1221,
+    "tokens_precond": 868,
+    "tokens_q2": 634,
+    "cognitive_latency_total_s": 53.9254,
+    "mean_q2_confidence": 0.1651,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_a7_calib",
+    "phase": "dev",
+    "timestamp": "2026-11-30T14:32:20"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Supply_Chest",
+          "type": "Chest",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Tech_Locker",
+          "type": "Locker",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Workbench",
+          "type": "Workbench",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Final_Vault",
+          "type": "Vault",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Relay_Switch",
+          "type": "Switch",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Brass_Key",
+          "type": "BrassKey",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Relay_Switch",
+        "Brass_Key"
+      ],
+      "locked_ids": [
+        "Supply_Chest",
+        "Tech_Locker",
+        "Workbench",
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Brass_Key",
+      "target_queue": [
+        "Brass_Key"
+      ],
+      "thought": "[A7_Lite|MISSION_START|1452t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Brass_Key'] (conf=0.05)",
+      "telemetry": {
+        "tokens_q1": 1221,
+        "tokens_precond": 0,
+        "tokens_q2": 231,
+        "tokens_total": 1452,
+        "calls_q1": 6,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 28.2334,
+        "confidence_q2": 0.0461,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -8.95,
+        -8.0
+      ],
+      "inventory": [
+        "BrassKey"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Brass_Key (BrassKey) -> SUCCESS! Collected: BrassKey.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Supply_Chest",
+          "clause": "BrassKey",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "AlphaCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "BetaCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Switch",
+        "Supply_Chest"
+      ],
+      "locked_ids": [
+        "Tech_Locker",
+        "Workbench",
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_Switch",
+      "target_queue": [
+        "Relay_Switch"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|385t] Obs='OBSERVATION: Interacted with Brass_Key (BrassKey) -> SUCCESS! Collected: BrassKey.' -> INTERACT_TARGET:['Relay_Switch'] (conf=0.16)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 172,
+        "tokens_q2": 213,
+        "tokens_total": 385,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 7.1172,
+        "confidence_q2": 0.1646,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.95,
+        -8.0
+      ],
+      "inventory": [
+        "BrassKey"
+      ],
+      "completed_states": [
+        "Relay_Switch activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Relay_Switch (Switch) -> SUCCESS! Relay_Switch activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Tech_Locker",
+          "clause": "Relay_Switch",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Supply_Chest",
+          "clause": "BrassKey",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "AlphaCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "BetaCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Tech_Locker",
+        "Supply_Chest"
+      ],
+      "locked_ids": [
+        "Workbench",
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Supply_Chest",
+      "target_queue": [
+        "Supply_Chest"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|436t] Obs='OBSERVATION: Interacted with Relay_Switch (Switch) -> SUCCESS! Relay_Switch activated/opened.' -> INTERACT_TARGET:['Supply_Chest'] (conf=0.28)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 246,
+        "tokens_q2": 190,
+        "tokens_total": 436,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 1,
+        "latency_s": 8.7024,
+        "confidence_q2": 0.2846,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -10.0,
+        4.0
+      ],
+      "inventory": [
+        "AlphaCore"
+      ],
+      "completed_states": [
+        "Relay_Switch activated and stored",
+        "BrassKey stored in Supply_Chest"
+      ],
+      "observation": "OBSERVATION: Interacted with Supply_Chest (Chest) -> SUCCESS! Collected: AlphaCore.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Tech_Locker",
+          "clause": "Relay_Switch",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "AlphaCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "BetaCore",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        },
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Tech_Locker"
+      ],
+      "locked_ids": [
+        "Workbench",
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Tech_Locker",
+      "target_queue": [
+        "Tech_Locker"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|218t] Obs='OBSERVATION: Interacted with Supply_Chest (Chest) -> SUCCESS! Collected: AlphaCore.' -> INTERACT_TARGET:['Tech_Locker'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 218,
+        "tokens_q2": 0,
+        "tokens_total": 218,
+        "calls_q1": 0,
+        "calls_precond": 2,
+        "calls_q2": 0,
+        "latency_s": 4.9261,
+        "confidence_q2": 1.0,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        9.0,
+        4.0
+      ],
+      "inventory": [
+        "AlphaCore",
+        "BetaCore"
+      ],
+      "completed_states": [
+        "Relay_Switch activated and stored",
+        "BrassKey stored in Supply_Chest"
+      ],
+      "observation": "OBSERVATION: Interacted with Tech_Locker (Locker) -> SUCCESS! Collected: BetaCore.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Workbench",
+          "clause": "AlphaCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Workbench",
+          "clause": "BetaCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        },
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Workbench"
+      ],
+      "locked_ids": [
+        "Final_Vault"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Workbench",
+      "target_queue": [
+        "Workbench"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|150t] Obs='OBSERVATION: Interacted with Tech_Locker (Locker) -> SUCCESS! Collected: BetaCore.' -> INTERACT_TARGET:['Workbench'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 150,
+        "tokens_q2": 0,
+        "tokens_total": 150,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.9539,
+        "confidence_q2": 1.0,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -1.97,
+        5.99
+      ],
+      "inventory": [
+        "MasterUnit"
+      ],
+      "completed_states": [
+        "Relay_Switch activated and stored",
+        "BrassKey stored in Supply_Chest",
+        "AlphaCore stored in Workbench",
+        "BetaCore stored in Workbench"
+      ],
+      "observation": "OBSERVATION: Interacted with Workbench (Workbench) -> SUCCESS! Collected: MasterUnit.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Final_Vault",
+          "clause": "MasterUnit",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Final_Vault"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Final_Vault",
+      "target_queue": [
+        "Final_Vault"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|82t] Obs='OBSERVATION: Interacted with Workbench (Workbench) -> SUCCESS! Collected: MasterUnit.' -> INTERACT_TARGET:['Final_Vault'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 82,
+        "tokens_q2": 0,
+        "tokens_total": 82,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 1.9924,
+        "confidence_q2": 1.0,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    }
+  ]
+}

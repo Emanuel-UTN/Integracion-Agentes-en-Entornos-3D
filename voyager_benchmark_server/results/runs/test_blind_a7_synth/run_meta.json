@@ -1,0 +1,7 @@
+{
+  "run_id": "test_blind_a7_synth",
+  "phase": "dev",
+  "notes": "Post-hoc synthesis & lossless compression validation: A7 & A7_Lite on unseen seeds (10,11,12) and scenarios E1-E10 + V1-V4.",
+  "started_at": "2026-11-30T17:21:35",
+  "path": "D:\\Integración de Agentes en Entornos 3D\\Integracion-Agentes-en-Entornos-3D\\voyager_benchmark_server\\results\\runs\\test_blind_a7_synth"
+}

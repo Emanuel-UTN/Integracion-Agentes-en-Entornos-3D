@@ -1,0 +1,167 @@
+{
+  "summary": {
+    "agent_id": "A7_Lite",
+    "scenario_id": "E4",
+    "seed": 0,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 1.0,
+    "distance_traveled_m": 18.166,
+    "optimal_distance_m": 18.2,
+    "wall_time_s": 22.775,
+    "subgoals_completed": 2,
+    "subgoals_total": 2,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 2,
+    "llm_calls_total": 6,
+    "calls_q1": 5,
+    "calls_precond": 1,
+    "calls_q2": 0,
+    "tokens_total": 998,
+    "tokens_q1": 817,
+    "tokens_precond": 181,
+    "tokens_q2": 0,
+    "cognitive_latency_total_s": 21.0843,
+    "mean_q2_confidence": 1.0,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_a7_lite_r5",
+    "phase": "dev",
+    "timestamp": "2026-11-30T17:04:02"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        -6.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Torque_Wrench",
+          "type": "TorqueWrench",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Gold_Master_Key",
+          "type": "GoldKey",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Broken_Access_Card",
+          "type": "MasterCard",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Leaking_Battery",
+          "type": "DamagedBattery",
+          "predicted": "HAZARD_TRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Maintenance_Hatch",
+          "type": "Hatch",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Torque_Wrench"
+      ],
+      "locked_ids": [
+        "Maintenance_Hatch"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Torque_Wrench",
+      "target_queue": [
+        "Torque_Wrench"
+      ],
+      "thought": "[A7_Lite|MISSION_START|817t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Torque_Wrench'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 817,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 817,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 17.148,
+        "confidence_q2": 1.0,
+        "applied_rule": "Complete portable item pickups and intermediate switches or slots before targeting locked terminals.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.0,
+        -0.02
+      ],
+      "inventory": [
+        "TorqueWrench"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Torque_Wrench (TorqueWrench) -> SUCCESS! Collected: TorqueWrench.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Maintenance_Hatch",
+          "clause": "DamagedBattery",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Maintenance_Hatch",
+          "clause": "TorqueWrench",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Maintenance_Hatch"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Maintenance_Hatch",
+      "target_queue": [
+        "Maintenance_Hatch"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|181t] Obs='OBSERVATION: Interacted with Torque_Wrench (TorqueWrench) -> SUCCESS! Collected: TorqueWrench.' -> INTERACT_TARGET:['Maintenance_Hatch'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 181,
+        "tokens_q2": 0,
+        "tokens_total": 181,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 3.9363,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

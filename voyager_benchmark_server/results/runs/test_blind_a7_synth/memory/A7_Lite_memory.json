@@ -1,0 +1,58 @@
+{
+  "agent_id": "A7_Lite",
+  "principles": [
+    {
+      "id": "p_1",
+      "signature": "Q1_FALSE_SCRAP_PROTECTION",
+      "escalation_level": 1,
+      "category": "PERCEPTION_Q1",
+      "context_tag": "ALWAYS",
+      "priority_tier": 1,
+      "rule_text": "CRITICAL: Treat every interactive object, vessel, core, and portable part as useful unless explicitly described as broken debris.",
+      "weight": 1.6,
+      "active": true,
+      "reinforcements": 2,
+      "regressions": 0,
+      "learned_from": "V4",
+      "updated_at": "2026-12-01T13:27:58"
+    }
+  ],
+  "episode_history": [
+    {
+      "scenario_id": "V4",
+      "seed": 12,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-12-01T13:25:40"
+    },
+    {
+      "scenario_id": "V4",
+      "seed": 12,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-12-01T13:27:58"
+    },
+    {
+      "scenario_id": "V4",
+      "seed": 12,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-12-01T13:30:14"
+    },
+    {
+      "scenario_id": "V4",
+      "seed": 12,
+      "success": false,
+      "termination_reason": "STALLED",
+      "spl": 0.0,
+      "failed_interactions": 0,
+      "timestamp": "2026-12-01T13:32:30"
+    }
+  ]
+}

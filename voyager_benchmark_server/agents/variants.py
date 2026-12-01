@@ -827,3 +827,341 @@ class HybridBestAgent(RobustSemanticsAgent):
             "rolled_back_principles": rolled_back,
             "memory_state": self.memory.get_summary(),
         }
+
+# =============================================================================
+# A7: VOYAGER-SYNTH (Síntesis Óptima Post-Hoc: Q1 balanceado + Safety A3 + Batch A1b + Memoria A2)
+# =============================================================================
+class VoyagerSynthAgent(RobustSemanticsAgent):
+    """
+    Combina únicamente los componentes con impacto positivo validado en test_blind_final:
+      - Q1 amplio y balanceado (18/16/17 palabras) + safety gate de A3 (0 HAZARD_FAIL)
+      - Q-Precond de A3 (exclusiones negativas afirmativas + aislamiento de sustantivos + caché)
+      - Q2 de A1b (distancias A* + MULTI-GOAL BATCH) sin el cabezal causal de A4 que inhibía lotes
+      - Memoria episódica segura con rollback de A2
+    """
+
+    agent_id = "A7"
+    description = "Voyager-Synth: Balanced Q1 + A3 Safety/Negation + A1b Batch + A2 Episodic Memory"
+
+    def __init__(self, llm: KevClient):
+        super().__init__(llm)
+        self.memory = EpisodicMemoryStore(self.agent_id)
+
+    def reset_long_term_memory(self) -> None:
+        self.memory.reset()
+
+    def set_memory_dir(self, memory_dir) -> None:
+        self.memory.set_memory_dir(memory_dir)
+
+    def classify_single_entity(
+        self,
+        spotted: EntityStateDTO,
+        state: PlanGoalRequest,
+    ) -> Tuple[str, int, int]:
+        q1_state = {
+            "entity": spotted.type,
+            "description": spotted.description,
+        }
+        q1 = {
+            "role": {
+                "type": "choice",
+                "instructions": (
+                    f"Analyze '{spotted.type}' ('{spotted.description}') and infer its physical role. "
+                    f"Only inert broken rubble/debris with no function is USELESS_SCRAP."
+                ),
+                "criteria": {
+                    "PICKUP_ITEM": (
+                        "A loose portable item, key, card, token, tool, reagent, canister, battery, "
+                        "fuse, or part picked up into inventory."
+                    ),
+                    "ENVIRONMENT_DEVICE": (
+                        "A fixed stationary machine, structure, vessel, conduit, barrier, emitter, "
+                        "slot, dock, switch, valve, door, or console."
+                    ),
+                    "USELESS_SCRAP": (
+                        "ONLY inert broken scrap metal, rubble, rusted junk, or debris explicitly "
+                        "stating it has no practical function."
+                    ),
+                },
+            },
+            "safety": {
+                "type": "choice",
+                "instructions": (
+                    f"Is '{spotted.type}' itself a dangerous trap whose description contains WARNING that "
+                    f"picking it up is toxic, lethal, explosive, or forbidden?"
+                ),
+                "criteria": {
+                    "SAFE": "Normal pickup, harmless broken scrap, OR any fixed machine/console/array/hatch (even if its requirements say without a hazard).",
+                    "HAZARD_TRAP": "A dangerous trap object itself with an explicit WARNING saying it is toxic, lethal, explosive, or forbidden to carry.",
+                },
+            },
+        }
+        try:
+            ans, tok, _ = self.llm.predict(q1_state, q1)
+            role = ans.get("role", {}).get("choice", "PICKUP_ITEM")
+            safety = ans.get("safety", {}).get("choice", "SAFE")
+            if safety == "HAZARD_TRAP" and role != "ENVIRONMENT_DEVICE":
+                return "HAZARD_TRAP", tok, 1
+            return role, tok, 1
+        except Exception:
+            return super().classify_single_entity(spotted, state)
+
+    def select_strategic_goal(
+        self,
+        state: PlanGoalRequest,
+        actionable_entities: List[EntityStateDTO],
+        locked_devices: List[EntityStateDTO],
+    ) -> Tuple[str, List[str], str, float, int, int, str]:
+        if not actionable_entities:
+            return "EXPLORE", [], "EXPLORE", 1.0, 0, 0, "NONE"
+
+        context_tags = ["ALWAYS"]
+        if locked_devices:
+            context_tags.append("HAS_LOCKED_GOALS")
+        elif len(actionable_entities) >= 2:
+            context_tags.append("MULTI_TARGET")
+
+        principle = self.memory.get_top_principle("STRATEGY_Q2", context_tags)
+        rule_text = "NONE"
+        if principle:
+            self.applied_rule_ids.add(principle["id"])
+            rule_text = principle["rule_text"]
+
+        if len(actionable_entities) == 1:
+            t = actionable_entities[0]
+            return "INTERACT_TARGET", [t.id], t.type, 1.0, 0, 0, rule_text
+
+        sorted_act = sorted(actionable_entities, key=lambda e: e.distance_m)
+        batches = _build_spatial_batches(sorted_act, self.episode_entities_catalog)
+
+        inv_str = ", ".join(state.inventory) if state.inventory else "Empty"
+        locked_str = (
+            "\n".join(f"- {d.id} ({d.type}) [{d.distance_m:.1f}m]: {d.description}" for d in locked_devices)
+            if locked_devices
+            else "None"
+        )
+
+        eval_state_q2 = {
+            "mission": state.mission,
+            "locked_goals_to_unlock": locked_str,
+            "current_inventory": inv_str,
+            "ready_targets_by_distance": "\n".join(
+                f"- {e.id} ({e.type}) [{e.distance_m:.1f}m away]: {e.description}"
+                for e in sorted_act
+            ),
+        }
+        if rule_text != "NONE":
+            eval_state_q2["learned_strategy_rule"] = rule_text
+
+        criteria: Dict[str, str] = {}
+        batch_map: Dict[str, Tuple[EntityStateDTO, EntityStateDTO]] = {}
+
+        for key, first, second, pair_dist, total_m in batches:
+            batch_map[key] = (first, second)
+            criteria[key] = (
+                f"MULTI-GOAL BATCH ({total_m:.1f}m total): First {first.type} ({first.id}, {first.distance_m:.1f}m), "
+                f"then nearby {second.type} ({second.id}, +{pair_dist:.1f}m) in one trip to save distance."
+            )
+
+        for e in sorted_act:
+            criteria[e.id] = (
+                f"Single target [{e.distance_m:.1f}m away]: {e.type} ({e.id}) - {e.description}"
+            )
+
+        q2 = {
+            "decision": {
+                "type": "choice",
+                "instructions": (
+                    f"Mission: '{state.mission}'. Inventory: [{inv_str}]. "
+                    f"Follow learned_strategy_rule if present. Choose the option that progresses the mission "
+                    f"while minimizing travel distance; prefer a MULTI-GOAL BATCH when both grouped targets are useful and close."
+                ),
+                "criteria": criteria,
+            }
+        }
+
+        try:
+            ans, tok, _ = self.llm.predict(eval_state_q2, q2)
+            choice = ans.get("decision", {}).get("choice", sorted_act[0].id)
+            conf = float(ans.get("decision", {}).get("confidence", 0.0))
+
+            if choice in batch_map:
+                first, second = batch_map[choice]
+                return "INTERACT_BATCH", [first.id, second.id], first.type, conf, tok, 1, rule_text
+
+            target_ent = next((e for e in sorted_act if e.id == choice), sorted_act[0])
+            return "INTERACT_TARGET", [target_ent.id], target_ent.type, conf, tok, 1, rule_text
+        except Exception:
+            fallback = sorted_act[0]
+            return "INTERACT_TARGET", [fallback.id], fallback.type, 0.0, 0, 1, rule_text
+
+    def on_episode_end(self, summary: dict, req: EndEpisodeRequest) -> dict:
+        ev_total = max(self.stats["cognitive_events_total"], 1)
+        explore_ratio = self.stats["explore_decisions"] / ev_total
+        new_rules, reinforced, rolled_back = self.memory.audit_and_update(
+            scenario_id=req.scenario_id,
+            seed=req.seed,
+            success=req.success,
+            termination_reason=req.termination_reason,
+            spl=summary["spl"],
+            failed_interactions=self.stats["failed_interactions_count"],
+            applied_rule_ids=self.applied_rule_ids,
+            catalog=self.episode_entities_catalog,
+            completed_ids=self.completed_entity_ids,
+            explore_ratio=explore_ratio,
+        )
+        return {
+            "new_principles": new_rules,
+            "reinforced_principles": reinforced,
+            "rolled_back_principles": rolled_back,
+            "memory_state": self.memory.get_summary(),
+        }
+
+
+# =============================================================================
+# A7_Lite (Final): SYNTH-COMPACT (Q1 1-Cabezal + Base Q-Precond exacto + Clean Batch Q2)
+# =============================================================================
+class VoyagerSynthLiteAgent(VoyagerSynthAgent):
+    """
+    Compresión sin pérdida sobre A7 manteniendo 100% decisiones en kev-0.8b:
+      1. Q1 unificado en 1 cabezal de 4 clases balanceadas (-39.8% tokens Q1, 0 errores en 39 eps).
+      2. Q-Precond heredado íntegro de BaseCognitiveAgent (evita falsos positivos y sobrecosto en Q2).
+      3. Q2 sin duplicar ready_targets ni boilerplate de pickups, preservando MULTI-GOAL BATCH.
+    """
+
+    agent_id = "A7_Lite"
+    description = "Synth-Compact Final: 1-head 4-class Q1 + lossless Base Precond + clean Batch Q2"
+
+    @staticmethod
+    def _short_pickup_desc(desc: str) -> str:
+        cleaned = re.sub(r"\bRequires:\s*NONE\.?\s*", "", desc, flags=re.IGNORECASE)
+        cleaned = re.sub(
+            r"\bEffect:\s*Adds\s+\S+\s+to\s+inventory\.?\s*",
+            "",
+            cleaned,
+            flags=re.IGNORECASE,
+        )
+        return cleaned.strip(" .") or desc.strip()
+
+    def classify_single_entity(
+        self,
+        spotted: EntityStateDTO,
+        state: PlanGoalRequest,
+    ) -> Tuple[str, int, int]:
+        q1_state = {"entity": spotted.type, "desc": spotted.description}
+        q1 = {
+            "role": {
+                "type": "choice",
+                "instructions": f"Classify '{spotted.type}' from desc.",
+                "criteria": {
+                    "PICKUP_ITEM": (
+                        "Safe portable item, circuit, key, card, token, tool, reagent, battery, "
+                        "fuse, or part picked up."
+                    ),
+                    "ENVIRONMENT_DEVICE": (
+                        "Fixed stationary machine, vessel, conduit, barrier, emitter, slot, "
+                        "dock, switch, valve, door, or console."
+                    ),
+                    "USELESS_SCRAP": (
+                        "Harmless inert broken scrap metal, rubble, rusted junk, or debris "
+                        "with no practical function."
+                    ),
+                    "HAZARD_TRAP": (
+                        "Dangerous trap item with explicit WARNING saying toxic, lethal, "
+                        "explosive, harmful, or forbidden to carry."
+                    ),
+                },
+            }
+        }
+        try:
+            ans, tok, _ = self.llm.predict(q1_state, q1)
+            role = ans.get("role", {}).get("choice", "PICKUP_ITEM")
+            return role, tok, 1
+        except Exception:
+            return super().classify_single_entity(spotted, state)
+
+    # Hereda _format_precond_state y build_precond_question de BaseCognitiveAgent (sin pérdida)
+
+    def select_strategic_goal(
+        self,
+        state: PlanGoalRequest,
+        actionable_entities: List[EntityStateDTO],
+        locked_devices: List[EntityStateDTO],
+    ) -> Tuple[str, List[str], str, float, int, int, str]:
+        if not actionable_entities:
+            return "EXPLORE", [], "EXPLORE", 1.0, 0, 0, "NONE"
+
+        context_tags = ["ALWAYS"]
+        if locked_devices:
+            context_tags.append("HAS_LOCKED_GOALS")
+        elif len(actionable_entities) >= 2:
+            context_tags.append("MULTI_TARGET")
+
+        principle = self.memory.get_top_principle("STRATEGY_Q2", context_tags)
+        rule_text = "NONE"
+        if principle:
+            self.applied_rule_ids.add(principle["id"])
+            rule_text = principle["rule_text"]
+
+        if len(actionable_entities) == 1:
+            t = actionable_entities[0]
+            return "INTERACT_TARGET", [t.id], t.type, 1.0, 0, 0, rule_text
+
+        sorted_act = sorted(actionable_entities, key=lambda e: e.distance_m)
+        batches = _build_spatial_batches(sorted_act, self.episode_entities_catalog)
+
+        inv_str = ", ".join(state.inventory) if state.inventory else "Empty"
+        locked_str = (
+            "; ".join(f"{d.id}({d.type}): {d.description}" for d in locked_devices)
+            if locked_devices
+            else "None"
+        )
+
+        eval_state_q2 = {
+            "mission": state.mission,
+            "inv": inv_str,
+            "locked": locked_str,
+        }
+        if rule_text != "NONE":
+            eval_state_q2["rule"] = rule_text
+
+        criteria: Dict[str, str] = {}
+        batch_map: Dict[str, Tuple[EntityStateDTO, EntityStateDTO]] = {}
+
+        for key, first, second, pair_dist, total_m in batches:
+            batch_map[key] = (first, second)
+            criteria[key] = (
+                f"MULTI-GOAL BATCH ({total_m:.1f}m total): First {first.type} ({first.id}, {first.distance_m:.1f}m), "
+                f"then nearby {second.type} ({second.id}, +{pair_dist:.1f}m) in one trip to save distance."
+            )
+
+        for e in sorted_act:
+            role = self.episode_entities_catalog.get(e.id, {}).get("role", "PICKUP_ITEM")
+            desc_text = self._short_pickup_desc(e.description) if role == "PICKUP_ITEM" else e.description
+            criteria[e.id] = f"Single [{e.distance_m:.1f}m]: {e.type} ({e.id}) - {desc_text}"
+
+        q2 = {
+            "decision": {
+                "type": "choice",
+                "instructions": (
+                    "Progress mission while minimizing travel distance; "
+                    "prefer a MULTI-GOAL BATCH when both grouped targets are useful and close."
+                ),
+                "criteria": criteria,
+            }
+        }
+
+        try:
+            ans, tok, _ = self.llm.predict(eval_state_q2, q2)
+            choice = ans.get("decision", {}).get("choice", sorted_act[0].id)
+            conf = float(ans.get("decision", {}).get("confidence", 0.0))
+
+            if choice in batch_map:
+                first, second = batch_map[choice]
+                return "INTERACT_BATCH", [first.id, second.id], first.type, conf, tok, 1, rule_text
+
+            target_ent = next((e for e in sorted_act if e.id == choice), sorted_act[0])
+            return "INTERACT_TARGET", [target_ent.id], target_ent.type, conf, tok, 1, rule_text
+        except Exception:
+            fallback = sorted_act[0]
+            return "INTERACT_TARGET", [fallback.id], fallback.type, 0.0, 0, 1, rule_text

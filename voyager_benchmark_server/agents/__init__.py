@@ -11,6 +11,8 @@ from agents.variants import (
     SpatialBatchAgent,
     SpatialCoordsAgent,
     TokenMinimalAgent,
+    VoyagerSynthAgent,
+    VoyagerSynthLiteAgent,
 )
 from inference import KevClient
 
@@ -23,6 +25,8 @@ AGENT_CLASSES = {
     "A4": CausalDualHeadAgent,
     "A5": TokenMinimalAgent,
     "A6": HybridBestAgent,
+    "A7": VoyagerSynthAgent,
+    "A7_Lite": VoyagerSynthLiteAgent,
 }
 
 

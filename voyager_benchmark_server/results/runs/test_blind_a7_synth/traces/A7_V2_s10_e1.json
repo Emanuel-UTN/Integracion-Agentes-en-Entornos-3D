@@ -1,0 +1,282 @@
+{
+  "summary": {
+    "agent_id": "A7",
+    "scenario_id": "V2",
+    "seed": 10,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 1.0,
+    "distance_traveled_m": 30.243,
+    "optimal_distance_m": 31.27,
+    "wall_time_s": 64.973,
+    "subgoals_completed": 4,
+    "subgoals_total": 4,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 4,
+    "llm_calls_total": 11,
+    "calls_q1": 6,
+    "calls_precond": 3,
+    "calls_q2": 2,
+    "tokens_total": 2940,
+    "tokens_q1": 1678,
+    "tokens_precond": 597,
+    "tokens_q2": 665,
+    "cognitive_latency_total_s": 62.1234,
+    "mean_q2_confidence": 0.7776,
+    "failed_interactions_count": 0,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "test_blind_a7_synth",
+    "phase": "dev",
+    "timestamp": "2026-11-30T18:24:02"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        0.0,
+        7.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Catalyst_Ampoule",
+          "type": "CatalystAmpoule",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Biohazard_Spore",
+          "type": "BiohazardSpore",
+          "predicted": "HAZARD_TRAP",
+          "ground_truth": "HAZARD_TRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Cracked_Petri",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Bio_Barrier",
+          "type": "BioBarrier",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Neutralizer_Gel",
+          "type": "NeutralizerGel",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Catalyst_Ampoule",
+        "Neutralizer_Gel"
+      ],
+      "locked_ids": [
+        "Bio_Barrier"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Neutralizer_Gel",
+      "target_queue": [
+        "Neutralizer_Gel"
+      ],
+      "thought": "[A7|MISSION_START|1721t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Neutralizer_Gel'] (conf=0.71)",
+      "telemetry": {
+        "tokens_q1": 1386,
+        "tokens_precond": 0,
+        "tokens_q2": 335,
+        "tokens_total": 1721,
+        "calls_q1": 5,
+        "calls_precond": 0,
+        "calls_q2": 1,
+        "latency_s": 36.9923,
+        "confidence_q2": 0.7089,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -6.0,
+        5.0
+      ],
+      "inventory": [
+        "NeutralizerGel"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Neutralizer_Gel (NeutralizerGel) -> SUCCESS! Collected: NeutralizerGel.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Bio_Barrier",
+          "clause": "NeutralizerGel",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Catalyst_Ampoule",
+        "Bio_Barrier"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Bio_Barrier",
+      "target_queue": [
+        "Bio_Barrier"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|433t] Obs='OBSERVATION: Interacted with Neutralizer_Gel (NeutralizerGel) -> SUCCESS! Collected: NeutralizerGel.' -> INTERACT_TARGET:['Bio_Barrier'] (conf=0.85)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 103,
+        "tokens_q2": 330,
+        "tokens_total": 433,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 8.3312,
+        "confidence_q2": 0.8464,
+        "applied_rule": "Among ready targets of equal causal priority, choose the closest option or nearby batch to minimize travel distance.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -1.06,
+        1.05
+      ],
+      "inventory": [
+        "NeutralizerGel"
+      ],
+      "completed_states": [
+        "Bio_Barrier activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Bio_Barrier (BioBarrier) -> SUCCESS! Bio_Barrier activated/opened.",
+      "q1_audit": [
+        {
+          "id": "Centrifuge_Unit",
+          "type": "CentrifugeUnit",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Centrifuge_Unit",
+          "clause": "BiohazardSpore",
+          "is_negative": true,
+          "answer": "PRESENT",
+          "satisfied": false
+        },
+        {
+          "device_id": "Centrifuge_Unit",
+          "clause": "CatalystAmpoule",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Catalyst_Ampoule"
+      ],
+      "locked_ids": [
+        "Centrifuge_Unit"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Catalyst_Ampoule",
+      "target_queue": [
+        "Catalyst_Ampoule"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|514t] Obs='OBSERVATION: Interacted with Bio_Barrier (BioBarrier) -> SUCCESS! Bio_Barrier activated/opened.' -> INTERACT_TARGET:['Catalyst_Ampoule'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 292,
+        "tokens_precond": 222,
+        "tokens_q2": 0,
+        "tokens_total": 514,
+        "calls_q1": 1,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 11.0304,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        5.99,
+        2.0
+      ],
+      "inventory": [
+        "NeutralizerGel",
+        "CatalystAmpoule"
+      ],
+      "completed_states": [
+        "Bio_Barrier activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Catalyst_Ampoule (CatalystAmpoule) -> SUCCESS! Collected: CatalystAmpoule.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Centrifuge_Unit",
+          "clause": "BiohazardSpore",
+          "is_negative": true,
+          "answer": "ABSENT",
+          "satisfied": true
+        },
+        {
+          "device_id": "Centrifuge_Unit",
+          "clause": "CatalystAmpoule",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Centrifuge_Unit"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Centrifuge_Unit",
+      "target_queue": [
+        "Centrifuge_Unit"
+      ],
+      "thought": "[A7|INTERACTION_SUCCESS|272t] Obs='OBSERVATION: Interacted with Catalyst_Ampoule (CatalystAmpoule) -> SUCCESS! Collected: CatalystAmpoule.' -> INTERACT_TARGET:['Centrifuge_Unit'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 272,
+        "tokens_q2": 0,
+        "tokens_total": 272,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 5.7695,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    }
+  ]
+}

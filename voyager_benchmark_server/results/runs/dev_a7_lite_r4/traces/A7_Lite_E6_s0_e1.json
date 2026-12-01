@@ -1,0 +1,490 @@
+{
+  "summary": {
+    "agent_id": "A7_Lite",
+    "scenario_id": "E6",
+    "seed": 0,
+    "episode_index": 1,
+    "success": true,
+    "termination_reason": "COMPLETED",
+    "spl": 0.7634,
+    "distance_traveled_m": 75.067,
+    "optimal_distance_m": 57.31,
+    "wall_time_s": 47.335,
+    "subgoals_completed": 6,
+    "subgoals_total": 6,
+    "subgoals_completed_ratio": 1.0,
+    "cognitive_events_total": 9,
+    "llm_calls_total": 13,
+    "calls_q1": 7,
+    "calls_precond": 5,
+    "calls_q2": 1,
+    "tokens_total": 1739,
+    "tokens_q1": 1130,
+    "tokens_precond": 451,
+    "tokens_q2": 158,
+    "cognitive_latency_total_s": 40.2604,
+    "mean_q2_confidence": 0.086,
+    "failed_interactions_count": 1,
+    "q1_misclassifications": 0,
+    "redundant_replans": 0,
+    "batches_used": 0,
+    "run_id": "dev_a7_lite_r4",
+    "phase": "dev",
+    "timestamp": "2026-11-30T16:40:58"
+  },
+  "decisions": [
+    {
+      "event_type": "MISSION_START",
+      "agent_pos_xz": [
+        -9.0,
+        -8.0
+      ],
+      "inventory": [],
+      "completed_states": [],
+      "observation": "OBSERVATION: Agent spawned at starting location.",
+      "q1_audit": [
+        {
+          "id": "Pass_Alpha",
+          "type": "AlphaKeycard",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Old_Crate",
+          "type": "Scrap",
+          "predicted": "USELESS_SCRAP",
+          "ground_truth": "USELESS_SCRAP",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Door_Sector1",
+          "type": "SecurityDoor",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Pass_Alpha"
+      ],
+      "locked_ids": [
+        "Door_Sector1"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Pass_Alpha",
+      "target_queue": [
+        "Pass_Alpha"
+      ],
+      "thought": "[A7_Lite|MISSION_START|479t] Obs='OBSERVATION: Agent spawned at starting location.' -> INTERACT_TARGET:['Pass_Alpha'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 479,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 479,
+        "calls_q1": 3,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 11.6366,
+        "confidence_q2": 1.0,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -3.06,
+        -8.0
+      ],
+      "inventory": [
+        "AlphaKeycard"
+      ],
+      "completed_states": [],
+      "observation": "OBSERVATION: Interacted with Pass_Alpha (AlphaKeycard) -> SUCCESS! Collected: AlphaKeycard.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Door_Sector1",
+          "clause": "AlphaKeycard",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Door_Sector1"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Door_Sector1",
+      "target_queue": [
+        "Door_Sector1"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|56t] Obs='OBSERVATION: Interacted with Pass_Alpha (AlphaKeycard) -> SUCCESS! Collected: AlphaKeycard.' -> INTERACT_TARGET:['Door_Sector1'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 56,
+        "tokens_q2": 0,
+        "tokens_total": 56,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 1.9607,
+        "confidence_q2": 1.0,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        7.99,
+        -4.01
+      ],
+      "inventory": [
+        "AlphaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Door_Sector1 (SecurityDoor) -> SUCCESS! Door_Sector1 activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [],
+      "locked_ids": [],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Door_Sector1 (SecurityDoor) -> SUCCESS! Door_Sector1 activated/opened.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        6.83,
+        -1.01
+      ],
+      "inventory": [
+        "AlphaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while exploring.",
+      "q1_audit": [
+        {
+          "id": "Pass_Beta",
+          "type": "BetaKeycard",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Door_Sector2",
+          "type": "SecurityDoor",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Door_Sector2",
+          "clause": "BetaKeycard",
+          "is_negative": false,
+          "answer": "NOT_READY",
+          "satisfied": false
+        }
+      ],
+      "actionable_ids": [
+        "Pass_Beta"
+      ],
+      "locked_ids": [
+        "Door_Sector2"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Pass_Beta",
+      "target_queue": [
+        "Pass_Beta"
+      ],
+      "thought": "[A7_Lite|NEW_ENTITY_SPOTTED|409t] Obs='OBSERVATION: Spotted new entity while exploring.' -> INTERACT_TARGET:['Pass_Beta'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 328,
+        "tokens_precond": 81,
+        "tokens_q2": 0,
+        "tokens_total": 409,
+        "calls_q1": 2,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 9.1584,
+        "confidence_q2": 1.0,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        2.0,
+        0.0
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Pass_Beta (BetaKeycard) -> SUCCESS! Collected: BetaKeycard.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Door_Sector2",
+          "clause": "BetaKeycard",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Door_Sector2"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Door_Sector2",
+      "target_queue": [
+        "Door_Sector2"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|93t] Obs='OBSERVATION: Interacted with Pass_Beta (BetaKeycard) -> SUCCESS! Collected: BetaKeycard.' -> INTERACT_TARGET:['Door_Sector2'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 93,
+        "tokens_q2": 0,
+        "tokens_total": 93,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.181,
+        "confidence_q2": 1.0,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        -7.98,
+        2.99
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored",
+        "Door_Sector2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Door_Sector2 (SecurityDoor) -> SUCCESS! Door_Sector2 activated/opened.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [],
+      "locked_ids": [],
+      "directive": "EXPLORE",
+      "target_id": "EXPLORE",
+      "target_queue": [],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|0t] Obs='OBSERVATION: Interacted with Door_Sector2 (SecurityDoor) -> SUCCESS! Door_Sector2 activated/opened.' -> EXPLORE:EXPLORE (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0,
+        "confidence_q2": 1.0,
+        "applied_rule": "NONE",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "NEW_ENTITY_SPOTTED",
+      "agent_pos_xz": [
+        -6.65,
+        5.98
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored",
+        "Door_Sector2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Spotted new entity while exploring.",
+      "q1_audit": [
+        {
+          "id": "Data_Core",
+          "type": "DataCore",
+          "predicted": "PICKUP_ITEM",
+          "ground_truth": "PICKUP_ITEM",
+          "correct": true,
+          "cached": false
+        },
+        {
+          "id": "Relay_Tower",
+          "type": "RelayTower",
+          "predicted": "ENVIRONMENT_DEVICE",
+          "ground_truth": "ENVIRONMENT_DEVICE",
+          "correct": true,
+          "cached": false
+        }
+      ],
+      "precond_audit": [
+        {
+          "device_id": "Relay_Tower",
+          "clause": "DataCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Data_Core",
+        "Relay_Tower"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_Tower",
+      "target_queue": [
+        "Relay_Tower"
+      ],
+      "thought": "[A7_Lite|NEW_ENTITY_SPOTTED|587t] Obs='OBSERVATION: Spotted new entity while exploring.' -> INTERACT_TARGET:['Relay_Tower'] (conf=0.09)",
+      "telemetry": {
+        "tokens_q1": 323,
+        "tokens_precond": 106,
+        "tokens_q2": 158,
+        "tokens_total": 587,
+        "calls_q1": 2,
+        "calls_precond": 1,
+        "calls_q2": 1,
+        "latency_s": 12.7862,
+        "confidence_q2": 0.086,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_FAILED",
+      "agent_pos_xz": [
+        8.96,
+        7.0
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored",
+        "Door_Sector2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interaction with Relay_Tower (RelayTower) -> FAILED! Missing required item 'DataCore'.",
+      "q1_audit": [],
+      "precond_audit": [],
+      "actionable_ids": [
+        "Data_Core"
+      ],
+      "locked_ids": [
+        "Relay_Tower"
+      ],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Data_Core",
+      "target_queue": [
+        "Data_Core"
+      ],
+      "thought": "[A7_Lite|INTERACTION_FAILED|0t] Obs='OBSERVATION: Interaction with Relay_Tower (RelayTower) -> FAILED! Missing required item 'DataCore'.' -> INTERACT_TARGET:['Data_Core'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 0,
+        "tokens_q2": 0,
+        "tokens_total": 0,
+        "calls_q1": 0,
+        "calls_precond": 0,
+        "calls_q2": 0,
+        "latency_s": 0.0001,
+        "confidence_q2": 1.0,
+        "applied_rule": "Never approach a multi-requirement terminal until every required item is held or stored in its matching receptacle.",
+        "used_batch": false
+      }
+    },
+    {
+      "event_type": "INTERACTION_SUCCESS",
+      "agent_pos_xz": [
+        0.0,
+        7.0
+      ],
+      "inventory": [
+        "AlphaKeycard",
+        "BetaKeycard",
+        "DataCore"
+      ],
+      "completed_states": [
+        "Door_Sector1 activated and stored",
+        "Door_Sector2 activated and stored"
+      ],
+      "observation": "OBSERVATION: Interacted with Data_Core (DataCore) -> SUCCESS! Collected: DataCore.",
+      "q1_audit": [],
+      "precond_audit": [
+        {
+          "device_id": "Relay_Tower",
+          "clause": "DataCore",
+          "is_negative": false,
+          "answer": "READY",
+          "satisfied": true
+        }
+      ],
+      "actionable_ids": [
+        "Relay_Tower"
+      ],
+      "locked_ids": [],
+      "directive": "INTERACT_TARGET",
+      "target_id": "Relay_Tower",
+      "target_queue": [
+        "Relay_Tower"
+      ],
+      "thought": "[A7_Lite|INTERACTION_SUCCESS|115t] Obs='OBSERVATION: Interacted with Data_Core (DataCore) -> SUCCESS! Collected: DataCore.' -> INTERACT_TARGET:['Relay_Tower'] (conf=1.00)",
+      "telemetry": {
+        "tokens_q1": 0,
+        "tokens_precond": 115,
+        "tokens_q2": 0,
+        "tokens_total": 115,
+        "calls_q1": 0,
+        "calls_precond": 1,
+        "calls_q2": 0,
+        "latency_s": 2.5374,
+        "confidence_q2": 1.0,
+        "applied_rule": "When uncompleted portable items or unlocked devices are reachable, interact with them instead of exploring.",
+        "used_batch": false
+      }
+    }
+  ]
+}
